@@ -13,6 +13,7 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+          token: ${{ secrets.GITEA_TOKEN }}
 
       - name: Sync to Crowdin
         uses: ./.gitea/actions/sync_to_crowdin

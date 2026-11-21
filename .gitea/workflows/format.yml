@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          token: ${{ secrets.BOT_TOKEN }}
+          token: ${{ secrets.GITEA_TOKEN }}
       - uses: pnpm/action-setup@v6
 
       - name: Setup Node.js environment

@@ -32,14 +32,17 @@ on:
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: recursive
-          token: ${{ secrets.BOT_TOKEN }}
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: Validate and trim semver
         id: semver
@@ -120,14 +123,15 @@ jobs:
 
       - name: Generate changelog
         id: generate_changelog
-        run: |
-          npx changeloggithub --output ${{ github.workspace }}-CHANGELOG.txt || echo "" > ${{ github.workspace }}-CHANGELOG.txt
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
-          GITHUB_REPOSITORY: yeqing-dist/OpenList-Frontend
-          GITHUB_API_URL: https://api.github.com
-          GITHUB_SERVER_URL: https://github.com
-          GITHUB_REF: ${{ format('refs/tags/{0}', steps.get_current_tag.outputs.current_tag) }}
+          TAG: ${{ steps.get_current_tag.outputs.current_tag }}
+        run: |
+          PREV_TAG=$(git describe --tags --abbrev=0 --exclude "$TAG" "$TAG^" 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            git log "$PREV_TAG..$TAG" --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
+          else
+            git log "$TAG" --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
+          fi
 
       - name: Build Release
         run: |

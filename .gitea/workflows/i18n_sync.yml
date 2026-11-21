@@ -22,6 +22,7 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+          token: ${{ secrets.GITEA_TOKEN }}
 
       - name: Checkout backend codes
         uses: actions/checkout@v7
@@ -31,6 +32,7 @@ jobs:
           path: backend
           fetch-depth: 0
           submodules: recursive
+          token: ${{ secrets.GITEA_TOKEN }}
 
       - name: Setup go
         uses: actions/setup-go@v7

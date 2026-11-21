@@ -20,13 +20,17 @@ on:
 jobs:
   rolling:
     name: Rolling Build
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: recursive
+          token: ${{ secrets.GITEA_TOKEN }}
+
+      - name: Ensure GitHub CLI
+        uses: ./.gitea/actions/ensure-gh
 
       - name: Setup Node
         uses: actions/setup-node@v7
