@@ -4,15 +4,14 @@
 #
 # - Update the `package.json` version to the specified version (when triggered
 #   by `workflow_dispatch`), commit the changes and tag it.
-# - Upload the release assets to GitHub.
-# - Publish the package to npm.
+# - Upload the release assets to the release.
 #
 # # Usage
 #
 # This workflow can be triggered by:
 #
 # - Pushing a tag that matches the pattern `v[0-9]+.[0-9]+.[0-9]+*` (semver format).
-# - Manually via the GitHub Actions UI with a version input.
+# - Manually via the Gitea Actions UI with a version input.
 #
 # To create (pre-)release builds, we recommend that you use the `workflow_dispatch`.
 
@@ -61,7 +60,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24.22.2"
-          registry-url: "https://registry.npmjs.org"
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
@@ -123,7 +121,13 @@ jobs:
       - name: Generate changelog
         id: generate_changelog
         run: |
-          npx changelogithub --output ${{ github.workspace }}-CHANGELOG.txt || echo "" > ${{ github.workspace }}-CHANGELOG.txt
+          npx changeloggithub --output ${{ github.workspace }}-CHANGELOG.txt || echo "" > ${{ github.workspace }}-CHANGELOG.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GITHUB_REPOSITORY: yeqing-dist/OpenList-Frontend
+          GITHUB_API_URL: https://api.github.com
+          GITHUB_SERVER_URL: https://github.com
+          GITHUB_REF: ${{ format('refs/tags/{0}', steps.get_current_tag.outputs.current_tag) }}
 
       - name: Build Release
         run: |
@@ -134,38 +138,20 @@ jobs:
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
       - name: Upload Release Assets
+        env:
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          GH_REPO: yeqing-dist/OpenList-Frontend
+          TAG: ${{ steps.get_current_tag.outputs.current_tag }}
         run: |
           # Delete local tag, or gh cli will complain about it.
-          git tag -d ${{ steps.get_current_tag.outputs.current_tag }}
-          gh release create \
-            --title "Release ${{ steps.get_current_tag.outputs.current_tag }}" \
-            --notes-file "${{ github.workspace }}-CHANGELOG.txt" \
-            --prerelease=${{ steps.check_pre_release.outputs.is_pre_release }} \
-            ${{ steps.get_current_tag.outputs.current_tag }} \
-            dist/openlist-frontend-dist-v*.tar.gz dist/i18n.tar.gz
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Prepare for npm
-        run: |
-          # Delete the generated dist tarball
-          rm -f dist/openlist-frontend-dist-v*.tar.gz
-
-          if ! jq -e '.name and .version' package.json > /dev/null; then
-            echo "Error: Invalid package.json"
-            exit 1
+          git tag -d "$TAG"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Release $TAG" \
+              --notes-file "${{ github.workspace }}-CHANGELOG.txt" \
+              --prerelease=${{ steps.check_pre_release.outputs.is_pre_release }}
           fi
-
-      - name: Publish npm (Trusted publishing)
-        run: |
-          if [ "${{ secrets[format('{0}', 'NPM_PUBLISH')] }}" = "yes" ]; then
-            echo "NPM_PUBLISH=yes, publishing to npm with trusted publishing..."
-            pnpm publish --no-git-checks --access public --provenance
-          else
-            echo "NPM_PUBLISH is not yes, performing dry run"
-            pnpm publish --dry-run --no-git-checks --access public
-          fi
+          gh release upload "$TAG" dist/openlist-frontend-dist-v*.tar.gz dist/i18n.tar.gz --clobber
 
 permissions:
   contents: write
-  id-token: write

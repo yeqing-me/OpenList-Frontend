@@ -4,14 +4,11 @@
 #
 # - Upload the release assets to GitHub (always git tagged `edge`).
 #
-# This workflow can be triggered on pushes to the `main` branch, or manually via the GitHub Actions UI.
+# This workflow can only be triggered manually via the Gitea Actions UI.
 
 name: Rolling Build
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       draft:
@@ -35,7 +32,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24.22.2"
-          registry-url: "https://registry.npmjs.org"
 
       - uses: pnpm/action-setup@v6
         name: Install pnpm
@@ -59,9 +55,9 @@ jobs:
           echo "tag_name=edge" >> $GITHUB_OUTPUT
 
       - name: Remove the existing pre-release
-        run: gh release delete ${{ steps.version.outputs.tag_name }} --cleanup-tag --yes || true
+        run: gh release delete ${{ steps.version.outputs.tag_name }} --cleanup-tag --yes -R yeqing-dist/OpenList-Frontend || true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 
       - name: Publish pre-release on GitHub
         run: |
@@ -70,11 +66,12 @@ jobs:
             --notes "Pre-release build for ${{ steps.version.outputs.version }}<br>This is a development build and not intended for production use." \
             --prerelease \
             --draft=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.draft || false }} \
+            -R yeqing-dist/OpenList-Frontend \
             ${{ steps.version.outputs.tag_name }} \
             dist/openlist-frontend-dist-v*-*.tar.gz \
             dist/i18n.tar.gz
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 
 permissions:
   contents: write

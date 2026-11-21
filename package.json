@@ -18,9 +18,6 @@
   "bugs": {
     "url": "https://github.com/OpenListTeam/OpenList/issues"
   },
-  "files": [
-    "dist"
-  ],
   "homepage": "https://oplist.org/",
   "scripts": {
     "crowdin:upload": "crowdin upload sources",
