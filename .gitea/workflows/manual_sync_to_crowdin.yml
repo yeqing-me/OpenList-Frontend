@@ -6,7 +6,7 @@ on:
 jobs:
   run_sync:
     name: Run sync
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - name: Checkout frontend codes
         uses: actions/checkout@v7
