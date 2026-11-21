@@ -128,9 +128,9 @@ jobs:
         run: |
           PREV_TAG=$(git describe --tags --abbrev=0 --exclude "$TAG" "$TAG^" 2>/dev/null || true)
           if [ -n "$PREV_TAG" ]; then
-            git log "$PREV_TAG..$TAG" --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
+            git log "$PREV_TAG..$TAG" -n 50 --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
           else
-            git log "$TAG" --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
+            git log "$TAG" -n 50 --pretty=format:'- %s (%h)' > "${{ github.workspace }}-CHANGELOG.txt"
           fi
 
       - name: Build Release
@@ -144,9 +144,19 @@ jobs:
       - name: Seed GitHub repository
         env:
           GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
+          TAG: ${{ steps.get_current_tag.outputs.current_tag }}
         run: |
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/yeqing-dist/OpenList-Frontend.git" \
-            HEAD:refs/heads/main "refs/tags/${{ steps.get_current_tag.outputs.current_tag }}"
+          TMP=$(mktemp -d)
+          cd "$TMP"
+          git init -q
+          git config user.name "OpenList Frontend"
+          git config user.email "noreply@oplist.org"
+          printf '# OpenList Frontend\n' > README.md
+          git add README.md
+          git commit -q -m "chore: initialize repository"
+          git branch -M main
+          git tag "$TAG"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/yeqing-dist/OpenList-Frontend.git" main "refs/tags/${TAG}"
 
       - name: Upload Release Assets
         env:
