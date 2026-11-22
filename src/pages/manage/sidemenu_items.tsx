@@ -8,7 +8,6 @@ import {
   BsJoystick,
   BsMedium,
   BsFingerprint,
-  BsFront,
   BsCloudUploadFill,
   BsSearch,
   BsBucket,
@@ -22,12 +21,8 @@ import { OcWorkflow2 } from "solid-icons/oc"
 import { IoCopy, IoMove, IoHome, IoMagnetOutline } from "solid-icons/io"
 import { Component, lazy } from "solid-js"
 import { Group, UserRole } from "~/types"
-import {
-  FaSolidBook,
-  FaSolidDatabase,
-  FaSolidPuzzlePiece,
-} from "solid-icons/fa"
-import { TbArchive, TbHash, TbSeeding } from "solid-icons/tb"
+import { FaSolidDatabase, FaSolidPuzzlePiece } from "solid-icons/fa"
+import { TbArchive } from "solid-icons/tb"
 
 export type SideMenuItem = SideMenuItemProps & {
   component?: Component
@@ -74,12 +69,6 @@ export const side_menu_items: SideMenuItem[] = [
         component: () => <CommonSettings group={Group.GLOBAL} />,
       },
       {
-        title: "manage.sidemenu.seed",
-        icon: TbSeeding,
-        to: "/@manage/settings/seed",
-        component: lazy(() => import("./settings/Seed")),
-      },
-      {
         title: "manage.sidemenu.sso",
         icon: FiLogIn,
         to: "/@manage/settings/sso",
@@ -109,12 +98,6 @@ export const side_menu_items: SideMenuItem[] = [
         icon: BsArrowLeftRight,
         to: "/@manage/settings/traffic",
         component: () => <CommonSettings group={Group.TRAFFIC} />,
-      },
-      {
-        title: "manage.sidemenu.transcode",
-        icon: BsCameraFill,
-        to: "/@manage/settings/transcode",
-        component: () => <CommonSettings group={Group.TRANSCODE} />,
       },
       {
         title: "manage.sidemenu.other",
@@ -178,13 +161,6 @@ export const side_menu_items: SideMenuItem[] = [
         role: UserRole.GENERAL,
         component: lazy(() => import("./tasks/Decompress")),
       },
-      {
-        title: "manage.sidemenu.seed_tasks",
-        icon: TbHash,
-        to: "/@manage/tasks/seed",
-        role: UserRole.GENERAL,
-        component: lazy(() => import("./tasks/Seed")),
-      },
     ],
   },
   {
@@ -230,91 +206,6 @@ export const side_menu_items: SideMenuItem[] = [
     to: "/@manage/backup-restore",
     icon: FaSolidDatabase,
     component: lazy(() => import("./backup-restore")),
-  },
-  {
-    title: "manage.sidemenu.media",
-    icon: BsCameraFill,
-    to: "/@manage/media",
-    children: [
-      {
-        title: "manage.sidemenu.media_settings",
-        icon: BsGearFill,
-        to: "/@manage/media/settings",
-        component: lazy(() => import("./media/MediaSettingsPage")),
-      },
-      {
-        title: "manage.sidemenu.media_scrape",
-        icon: BsGearFill,
-        to: "/@manage/media/scrape",
-        component: lazy(() => import("./media/MediaScrapePage")),
-      },
-      {
-        title: "manage.sidemenu.media_strm",
-        icon: BsGearFill,
-        to: "/@manage/media/strm",
-        component: lazy(() => import("./media/MediaStrmPage")),
-      },
-      {
-        title: "manage.sidemenu.media_transcode",
-        icon: BsGearFill,
-        to: "/@manage/media/transcode",
-        component: () => <CommonSettings group={Group.TRANSCODE} />,
-      },
-      {
-        title: "manage.sidemenu.media_video",
-        icon: BsCameraFill,
-        to: "/@manage/media/video",
-        component: lazy(() =>
-          import("./media/MediaManage").then((m) => ({
-            default: m.VideoManage,
-          })),
-        ),
-      },
-      {
-        title: "manage.sidemenu.media_music",
-        icon: BsCameraFill,
-        to: "/@manage/media/music",
-        component: lazy(() =>
-          import("./media/MediaManage").then((m) => ({
-            default: m.MusicManage,
-          })),
-        ),
-      },
-      {
-        title: "manage.sidemenu.media_image",
-        icon: BsCameraFill,
-        to: "/@manage/media/image",
-        component: lazy(() =>
-          import("./media/MediaManage").then((m) => ({
-            default: m.ImageManage,
-          })),
-        ),
-      },
-      {
-        title: "manage.sidemenu.media_book",
-        icon: BsCameraFill,
-        to: "/@manage/media/book",
-        component: lazy(() =>
-          import("./media/MediaManage").then((m) => ({
-            default: m.BookManage,
-          })),
-        ),
-      },
-    ],
-  },
-  {
-    title: "manage.sidemenu.about",
-    icon: BsFront,
-    to: "/@manage/about",
-    role: UserRole.GUEST,
-    component: lazy(() => import("./About")),
-  },
-  {
-    title: "manage.sidemenu.docs",
-    icon: FaSolidBook,
-    to: "https://doc.oplist.org",
-    role: UserRole.GUEST,
-    external: true,
   },
   {
     title: "manage.sidemenu.home",
