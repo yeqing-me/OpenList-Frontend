@@ -14,7 +14,6 @@ import {
   BsHddNetwork,
   BsArrowLeftRight,
 } from "solid-icons/bs"
-import { FiLogIn } from "solid-icons/fi"
 import { SiMetabase } from "solid-icons/si"
 import { CgDatabase, CgShare } from "solid-icons/cg"
 import { OcWorkflow2 } from "solid-icons/oc"
@@ -67,18 +66,6 @@ export const side_menu_items: SideMenuItem[] = [
         icon: BsJoystick,
         to: "/@manage/settings/global",
         component: () => <CommonSettings group={Group.GLOBAL} />,
-      },
-      {
-        title: "manage.sidemenu.sso",
-        icon: FiLogIn,
-        to: "/@manage/settings/sso",
-        component: () => <CommonSettings group={Group.SSO} />,
-      },
-      {
-        title: "manage.sidemenu.ldap",
-        icon: FiLogIn,
-        to: "/@manage/settings/ldap",
-        component: () => <CommonSettings group={Group.LDAP} />,
       },
       {
         title: "manage.sidemenu.s3",

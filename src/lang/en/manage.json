@@ -21,8 +21,6 @@
     "backup-restore": "Backup & Restore",
     "home": "Home",
     "indexes": "Indexes",
-    "sso": "Single Sign-On",
-    "ldap": "LDAP",
     "s3": "S3",
     "ftp": "FTP",
     "traffic": "Traffic",

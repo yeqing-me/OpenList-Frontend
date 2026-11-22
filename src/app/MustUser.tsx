@@ -38,9 +38,7 @@ const UserOrGuest = (props: { children: JSXElement }) => {
         role: 1,
         disabled: false,
         permission: 0,
-        sso_id: "",
         otp: false,
-        allow_ldap: false,
       })
       setSkipLogin(true)
     })
