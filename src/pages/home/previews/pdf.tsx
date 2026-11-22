@@ -4,6 +4,7 @@ import { Box, useColorMode } from "@hope-ui/solid"
 import { onMount } from "solid-js"
 import { BoxWithFullScreen } from "~/components"
 import { objStore } from "~/store"
+import { currentLang } from "~/app/i18n"
 import { base_path } from "~/utils"
 
 const PDFViewer = () => {
@@ -23,7 +24,7 @@ const PDFViewer = () => {
         src,
         theme: { preference: colorMode() },
         i18n: {
-          defaultLocale: "en",
+          defaultLocale: currentLang(),
           fallbackLocale: "en",
         },
         wasmUrl: absolutePdfiumWasmUrl,

@@ -2,6 +2,7 @@ import br from "./br.json"
 import drivers from "./drivers.json"
 import global from "./global.json"
 import home from "./home.json"
+import index from "./index.json"
 import indexes from "./indexes.json"
 import init from "./init.json"
 import login from "./login.json"
@@ -20,6 +21,7 @@ export const dict = {
   drivers,
   global,
   home,
+  index,
   indexes,
   init,
   login,

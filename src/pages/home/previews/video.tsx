@@ -41,6 +41,7 @@ import { ArtPlayerIconsSubtitle } from "~/components/icons"
 import { useNavigate } from "@solidjs/router"
 import "./artplayer.css"
 import { registerAc3Decoder } from "@mediabunny/ac3"
+import { currentLang } from "~/app/i18n"
 import { useT } from "~/hooks"
 // AC3 解码器改为按需注册：模块 import 期不产生任何副作用
 let ac3Registered = false
@@ -179,7 +180,9 @@ const Preview = () => {
         }
       },
     },
-    lang: "en",
+    lang: ["en", "zh-cn", "zh-tw"].includes(currentLang().toLowerCase())
+      ? (currentLang().toLowerCase() as string)
+      : "en",
     lock: true,
     fastForward: true,
     autoPlayback: true,

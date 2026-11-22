@@ -1,5 +1,6 @@
 import { Box, Center } from "@hope-ui/solid"
 import { Show, createMemo, createSignal, onCleanup, onMount } from "solid-js"
+import { currentLang } from "~/app/i18n"
 import { useRouter, useLink, useFetch } from "~/hooks"
 import {
   getMainColor,
@@ -153,7 +154,9 @@ const Preview = () => {
         }
       },
     },
-    lang: "en",
+    lang: ["en", "zh-cn", "zh-tw"].includes(currentLang().toLowerCase())
+      ? (currentLang().toLowerCase() as any)
+      : "en",
     lock: true,
     fastForward: true,
     autoPlayback: true,

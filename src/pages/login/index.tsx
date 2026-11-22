@@ -13,7 +13,7 @@ import {
   Icon,
 } from "@hope-ui/solid"
 import { createMemo, createSignal, Show, onMount, onCleanup } from "solid-js"
-import { SwitchColorMode } from "~/components"
+import { SwitchColorMode, SwitchLanguageWhite } from "~/components"
 import { useFetch, useLoading, useT, useTitle, useRouter } from "~/hooks"
 import {
   changeToken,
@@ -358,6 +358,7 @@ const Login = () => {
           color="$neutral10"
           w="$full"
         >
+          <SwitchLanguageWhite />
           <SwitchColorMode />
           <SSOLogin />
           <Show when={AuthnSignEnabled}>

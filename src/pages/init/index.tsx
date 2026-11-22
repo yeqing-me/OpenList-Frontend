@@ -22,7 +22,7 @@ import {
   onMount,
   Show,
 } from "solid-js"
-import { SwitchColorMode } from "~/components"
+import { SwitchColorMode, SwitchLanguageWhite } from "~/components"
 import { useLoading, useT, useTitle } from "~/hooks"
 import { getSetting } from "~/store"
 import { base_path, r, notify, handleRespWithoutAuthAndNotify } from "~/utils"
@@ -635,6 +635,7 @@ const Init = () => {
           color="$neutral10"
           w="$full"
         >
+          <SwitchLanguageWhite />
           <SwitchColorMode />
         </Flex>
       </VStack>
