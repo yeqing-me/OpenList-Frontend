@@ -20,11 +20,6 @@
   },
   "homepage": "https://oplist.org/",
   "scripts": {
-    "crowdin:upload": "crowdin upload sources",
-    "crowdin:download": "crowdin download --verbose",
-    "crowdin": "pnpm crowdin:upload && pnpm crowdin:download",
-    "i18n:build": "pnpm crowdin && node ./scripts/i18n.mjs",
-    "i18n:release": "pnpm run crowdin:download && node ./scripts/i18n.mjs",
     "start": "vite",
     "dev": "vite --force",
     "build": "vite build",
@@ -36,7 +31,6 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@crowdin/cli": "^5.5.0",
     "@types/bencode": "^4.0.0",
     "@types/crypto-js": "^4.2.2",
     "@types/mark.js": "^8.11.12",

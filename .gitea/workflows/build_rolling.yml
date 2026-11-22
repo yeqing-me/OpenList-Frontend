@@ -47,9 +47,6 @@ jobs:
         run: |
           chmod +x build.sh
           ./build.sh --dev --compress
-        env:
-          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
       - name: Read version and determine tag name
         id: version
@@ -72,8 +69,7 @@ jobs:
             --draft=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.draft || false }} \
             -R yeqing-dist/OpenList-Frontend \
             ${{ steps.version.outputs.tag_name }} \
-            dist/openlist-frontend-dist-v*-*.tar.gz \
-            dist/i18n.tar.gz
+            dist/openlist-frontend-dist-v*-*.tar.gz
         env:
           GH_TOKEN: ${{ secrets.GH_PKG_YEQING_DIST }}
 

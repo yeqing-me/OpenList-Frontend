@@ -1,4 +1,4 @@
-import { dict, i18n, languages } from "~/app/i18n"
+import { dict, i18n } from "~/app/i18n"
 import { firstUpperCase } from "~/utils"
 
 const translator = i18n.translator(dict)

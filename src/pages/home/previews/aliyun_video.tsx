@@ -26,7 +26,6 @@ import artplayerPluginDanmuku from "artplayer-plugin-danmuku"
 import { type Option as DanmukuOption } from "artplayer-plugin-danmuku"
 import artplayerPluginAss from "~/components/artplayer-plugin-ass"
 import Hls from "hls.js"
-import { currentLang } from "~/app/i18n"
 import { AutoHeightPlugin, VideoBox } from "./video_box"
 import { ArtPlayerIconsSubtitle } from "~/components/icons"
 import { useNavigate } from "@solidjs/router"
@@ -154,9 +153,7 @@ const Preview = () => {
         }
       },
     },
-    lang: ["en", "zh-cn", "zh-tw"].includes(currentLang().toLowerCase())
-      ? (currentLang().toLowerCase() as any)
-      : "en",
+    lang: "en",
     lock: true,
     fastForward: true,
     autoPlayback: true,

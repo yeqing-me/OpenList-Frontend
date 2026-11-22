@@ -8,7 +8,7 @@
 You can use [the build script](./build.sh).
 
 ```plaintext
-Usage: ./build.sh [--dev|--release] [--compress|--no-compress] [--enforce-tag] [--skip-i18n]
+Usage: ./build.sh [--dev|--release] [--compress|--no-compress] [--enforce-tag]
 
 Options (will overwrite environment setting):
   --dev         Build development version
@@ -16,13 +16,11 @@ Options (will overwrite environment setting):
   --compress    Create compressed archive
   --no-compress Skip compression
   --enforce-tag Force git tag requirement for both dev and release builds
-  --skip-i18n   Skip i18n build step
 
 Environment variables:
   OPENLIST_FRONTEND_BUILD_MODE=dev|release (default: dev)
   OPENLIST_FRONTEND_BUILD_COMPRESS=true|false (default: false)
   OPENLIST_FRONTEND_BUILD_ENFORCE_TAG=true|false (default: false)
-  OPENLIST_FRONTEND_BUILD_SKIP_I18N=true|false (default: false)
 ```
 
 ## LICENSE
