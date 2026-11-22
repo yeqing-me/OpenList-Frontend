@@ -3,7 +3,7 @@ import { joinBase } from "~/utils"
 export const useCDN = () => {
   const static_path = joinBase("static")
 
-  // OpenList Resource CDN: https://github.com/OpenListTeam/OpenList-Resource
+  // OpenList Resource CDN: https://git.ovh.im/yeqing/OpenList-Resource
   const resource = "https://res.oplist.org.cn"
 
   // npmmirror CDN, whitelist

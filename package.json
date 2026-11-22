@@ -4,7 +4,7 @@
   "type": "module",
   "author": {
     "name": "The OpenList Projects Contributors",
-    "url": "https://github.com/OpenListTeam"
+    "url": "https://git.ovh.im/yeqing"
   },
   "description": "A new AList Fork to Anti Trust Crisis",
   "packageManager": "pnpm@11.28.11",
@@ -13,10 +13,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenListTeam/OpenList-Frontend.git"
+    "url": "git+https://git.ovh.im/yeqing/OpenList-Frontend.git"
   },
   "bugs": {
-    "url": "https://github.com/OpenListTeam/OpenList/issues"
+    "url": "https://git.ovh.im/yeqing/OpenList/issues"
   },
   "homepage": "https://oplist.org/",
   "scripts": {
