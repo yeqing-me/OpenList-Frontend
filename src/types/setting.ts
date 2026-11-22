@@ -6,7 +6,7 @@ export enum Group {
   STYLE,
   PREVIEW,
   GLOBAL,
-  ARIA2,
+  _RESERVED_OFFLINE,
   INDEX,
   SSO,
   LDAP,

@@ -1,6 +1,4 @@
 {
-  "offline_download": "Download file to local device",
-  "offline_download_transfer": "Transfer downloaded file to corresponding storage",
   "upload": "Upload file to corresponding storage",
   "copy": "Copy file from a storage to another storage",
   "move": "Move file from a storage to another storage",
@@ -44,13 +42,6 @@
     },
     "upload": {
       "path": "Path"
-    },
-    "offline_download": {
-      "url": "URL",
-      "path": "Destination Path",
-      "transfer_src": "Source Path",
-      "transfer_src_local": "Source Path (Local)",
-      "transfer_dst": "Destination Path"
     },
     "decompress": {
       "src": "Source Path",

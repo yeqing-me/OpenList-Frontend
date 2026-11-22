@@ -1,6 +1,4 @@
 {
-  "offline_download": "下载文件到本地设备",
-  "offline_download_transfer": "传输下载的文件到对应的存储",
   "upload": "上传文件到对应的存储",
   "copy": "复制存储中的文件到另一个存储",
   "move": "移动存储中的文件到另一个存储",
@@ -44,13 +42,6 @@
     },
     "upload": {
       "path": "路径"
-    },
-    "offline_download": {
-      "url": "网址",
-      "path": "目标路径",
-      "transfer_src": "源路径",
-      "transfer_src_local": "源路径（本地）",
-      "transfer_dst": "目标路径"
     },
     "decompress": {
       "src": "源路径",

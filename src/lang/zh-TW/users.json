@@ -2,7 +2,6 @@
   "permissions": {
     "see_hides": "隱藏可見",
     "access_without_password": "無需密碼訪問",
-    "offline_download": "添加離線下載任務",
     "write_content": "寫入內容（創建/上傳/修改）",
     "rename": "重命名",
     "move": "移動",

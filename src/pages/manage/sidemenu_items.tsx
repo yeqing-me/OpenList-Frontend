@@ -18,7 +18,7 @@ import { FiLogIn } from "solid-icons/fi"
 import { SiMetabase } from "solid-icons/si"
 import { CgDatabase, CgShare } from "solid-icons/cg"
 import { OcWorkflow2 } from "solid-icons/oc"
-import { IoCopy, IoMove, IoHome, IoMagnetOutline } from "solid-icons/io"
+import { IoCopy, IoMove, IoHome } from "solid-icons/io"
 import { Component, lazy } from "solid-js"
 import { Group, UserRole } from "~/types"
 import { FaSolidDatabase, FaSolidPuzzlePiece } from "solid-icons/fa"
@@ -114,25 +114,6 @@ export const side_menu_items: SideMenuItem[] = [
     role: UserRole.GENERAL,
     backend: ["go"],
     children: [
-      {
-        title: "manage.sidemenu.offline_download",
-        icon: IoMagnetOutline,
-        to: "/@manage/tasks/offline_download",
-        role: UserRole.GENERAL,
-        component: lazy(() => import("./tasks/offline_download")),
-      },
-      // {
-      //   title: "manage.sidemenu.aria2",
-      //   icon: BsCloudArrowDownFill,
-      //   to: "/@manage/tasks/aria2",
-      //   component: lazy(() => import("./tasks/Aria2")),
-      // },
-      // {
-      //   title: "manage.sidemenu.qbit",
-      //   icon: FaBrandsQuinscape,
-      //   to: "/@manage/tasks/qbit",
-      //   component: lazy(() => import("./tasks/Qbit")),
-      // },
       {
         title: "manage.sidemenu.upload",
         icon: BsCloudUploadFill,

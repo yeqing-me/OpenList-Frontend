@@ -25,7 +25,6 @@
     "indexes": "索引",
     "sso": "單點登錄",
     "docs": "文檔",
-    "offline_download": "離線下載",
     "ldap": "LDAP",
     "s3": "對象存儲",
     "ftp": "FTP",

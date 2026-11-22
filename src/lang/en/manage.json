@@ -22,7 +22,6 @@
     "home": "Home",
     "indexes": "Indexes",
     "sso": "Single Sign-On",
-    "offline_download": "Offline Download",
     "ldap": "LDAP",
     "s3": "S3",
     "ftp": "FTP",

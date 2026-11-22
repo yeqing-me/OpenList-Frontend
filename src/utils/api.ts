@@ -9,7 +9,6 @@ import {
   RenameObj,
   ArchiveMeta,
   PPageResp,
-  TorrentInfo,
 } from "~/types"
 import { r } from "."
 
@@ -213,15 +212,6 @@ export const fsArchiveDecompress = (
   })
 }
 
-export const offlineDownload = (
-  path: string,
-  urls: string[],
-  tool: string,
-  delete_policy: string,
-): PEmptyResp => {
-  return r.post(`/fs/add_offline_download`, { path, urls, tool, delete_policy })
-}
-
 export const fetchText = async (
   url: string,
   ts = true,
@@ -283,10 +273,4 @@ export const updateIndex = async (paths = [], max_depth = -1): PEmptyResp => {
     paths,
     max_depth,
   })
-}
-
-// ========== Torrent 相关 API ==========
-
-export const torrentParse = (torrent_data: string): PResp<TorrentInfo> => {
-  return r.post("/fs/torrent/parse", { torrent_data })
 }

@@ -1,6 +1,4 @@
 {
-  "offline_download": "下載文件到本地設備",
-  "offline_download_transfer": "傳輸下載的文件到對應的存儲",
   "upload": "上傳文件到對應的存儲",
   "copy": "複製存儲中的文件到另一個存儲",
   "move": "移動存儲中的文件到另一個存儲",
@@ -44,13 +42,6 @@
     },
     "upload": {
       "path": "路徑"
-    },
-    "offline_download": {
-      "url": "網址",
-      "path": "目標路徑",
-      "transfer_src": "源路徑",
-      "transfer_src_local": "源路徑（本地）",
-      "transfer_dst": "目標路徑"
     },
     "decompress": {
       "src": "源路徑",

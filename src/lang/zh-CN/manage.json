@@ -25,7 +25,6 @@
     "indexes": "索引",
     "sso": "单点登录",
     "docs": "文档",
-    "offline_download": "离线下载",
     "ldap": "LDAP",
     "s3": "对象存储",
     "ftp": "FTP",
