@@ -1,10 +1,10 @@
 {
   "name": "@openlist-frontend/openlist-frontend",
-  "version": "4.2.10",
+  "version": "1.0.0",
   "type": "module",
   "author": {
     "name": "The OpenList Projects Contributors",
-    "url": "https://github.com/OpenListTeam"
+    "url": "https://github.com/yeqing-me"
   },
   "description": "A new AList Fork to Anti Trust Crisis",
   "packageManager": "pnpm@11.28.11",
@@ -13,34 +13,24 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenListTeam/OpenList-Frontend.git"
+    "url": "git+https://github.com/yeqing-me/OpenList-Frontend.git"
   },
   "bugs": {
-    "url": "https://github.com/OpenListTeam/OpenList/issues"
+    "url": "https://github.com/yeqing-me/OpenList/issues"
   },
-  "files": [
-    "dist"
-  ],
   "homepage": "https://oplist.org/",
   "scripts": {
-    "crowdin:upload": "crowdin upload sources",
-    "crowdin:download": "crowdin download --verbose",
-    "crowdin": "pnpm crowdin:upload && pnpm crowdin:download",
-    "i18n:build": "pnpm crowdin && node ./scripts/i18n.mjs",
-    "i18n:release": "pnpm run crowdin:download && node ./scripts/i18n.mjs",
     "start": "vite",
     "dev": "vite --force",
     "build": "vite build",
     "serve": "vite preview",
-    "test": "node --experimental-strip-types --test src/components/artplayer-proxy-mediabunny/EventTarget.test.js src/components/artplayer-proxy-mediabunny/Prefetcher.test.js src/components/artplayer-proxy-mediabunny/pitchPreservingTimeStretch.test.js src/utils/zip_read.test.js src/utils/epub_annotation.test.js src/utils/annotation_queue.test.js src/utils/media_edit.test.js src/utils/seed_conversion.test.js src/utils/media_playback.test.js",
+    "test": "node --experimental-strip-types --test src/components/artplayer-proxy-mediabunny/EventTarget.test.js src/components/artplayer-proxy-mediabunny/Prefetcher.test.js src/components/artplayer-proxy-mediabunny/pitchPreservingTimeStretch.test.js src/utils/zip_read.test.js src/utils/epub_annotation.test.js src/utils/annotation_queue.test.js",
     "prepare": "husky",
     "lint": "tsc -p tsconfig.json --noEmit",
     "format": "prettier --ignore-path .gitignore -w \"src/**/*.{js,ts,json,css,tsx,jsx}\""
   },
   "license": "MIT",
   "devDependencies": {
-    "@crowdin/cli": "^5.5.0",
-    "@types/bencode": "^4.0.0",
     "@types/crypto-js": "^4.2.2",
     "@types/mark.js": "^8.11.12",
     "@types/node": "^24.19.2",
@@ -81,7 +71,6 @@
     "artplayer-plugin-danmuku": "^5.3.0",
     "asciinema-player": "^3.17.0",
     "axios": "^1.20.0",
-    "bencode": "^4.0.1",
     "chardet": "^2.2.0",
     "clsx": "^2.1.1",
     "crypto-js": "^4.2.0",

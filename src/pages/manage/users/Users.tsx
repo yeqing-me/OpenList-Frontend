@@ -22,7 +22,7 @@ import {
 } from "~/hooks"
 import { handleResp, notify, r } from "~/utils"
 import {
-  UserPermissions,
+  UserPermissionEntries,
   User,
   UserMethods,
   PPageResp,
@@ -49,13 +49,13 @@ const Permissions = (props: { user: User }) => {
   const color = (can: boolean) => `$${can ? "success" : "danger"}9`
   return (
     <HStack spacing="$0_5">
-      <For each={UserPermissions}>
-        {(item, i) => (
-          <Tooltip label={t(`users.permissions.${item}`)}>
+      <For each={UserPermissionEntries}>
+        {(entry) => (
+          <Tooltip label={t(`users.permissions.${entry.name}`)}>
             <Box
               boxSize="$2"
               rounded="$full"
-              bg={color(UserMethods.can(props.user, i()))}
+              bg={color(UserMethods.can(props.user, entry.bit))}
             ></Box>
           </Tooltip>
         )}

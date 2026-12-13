@@ -12,7 +12,7 @@ export interface ExternalPlayer {
   name: string
   scheme: string
   platforms: string[]
-  /** 需要条目 id（例如 Emby 深链），由 MediaPlayButton 单独处理 */
+  /** 需要条目 id（例如 Emby 深链） */
   requiresItem?: boolean
 }
 

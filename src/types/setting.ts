@@ -6,15 +6,13 @@ export enum Group {
   STYLE,
   PREVIEW,
   GLOBAL,
-  ARIA2,
+  _RESERVED_OFFLINE,
   INDEX,
-  SSO,
-  LDAP,
+  _RESERVED_SSO,
+  _RESERVED_LDAP,
   S3,
   FTP,
   TRAFFIC,
-  MEDIA,
-  TRANSCODE,
 }
 export enum Flag {
   PUBLIC,

@@ -11,16 +11,14 @@ export interface User {
   base_path: string
   role: UserRole
   permission: number
-  sso_id: string
   disabled: boolean
-  allow_ldap: boolean
   // otp: boolean;
 }
 
 export const UserPermissions = [
   "see_hides",
   "access_without_password",
-  "offline_download",
+  "reserved",
   "write_content",
   "rename",
   "move",
@@ -36,6 +34,11 @@ export const UserPermissions = [
   "customize_share_id",
 ] as const
 
+export const UserPermissionEntries = UserPermissions.map((name, bit) => ({
+  name,
+  bit,
+})).filter((entry) => entry.name !== "reserved")
+
 export const UserMethods = {
   is_guest: (user: User) => user.role === UserRole.GUEST,
   is_admin: (user: User) => user.role === UserRole.ADMIN,
@@ -47,8 +50,6 @@ export const UserMethods = {
   //   UserMethods.is_admin(user) || (user.permission & 1) == 1,
   // can_access_without_password: (user: User) =>
   //   UserMethods.is_admin(user) || ((user.permission >> 1) & 1) == 1,
-  // can_offline_download_tasks: (user: User) =>
-  //   UserMethods.is_admin(user) || ((user.permission >> 2) & 1) == 1,
   // can_write: (user: User) =>
   //   UserMethods.is_admin(user) || ((user.permission >> 3) & 1) == 1,
   // can_rename: (user: User) =>

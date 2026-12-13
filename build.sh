@@ -41,7 +41,6 @@ parse_args() {
             --compress) COMPRESS_FLAG="true"; shift ;;
             --no-compress) COMPRESS_FLAG="false"; shift ;;
             --enforce-tag) ENFORCE_TAG="true"; shift ;;
-            --skip-i18n) SKIP_I18N="true"; shift ;;
             -h|--help) display_help; exit 0 ;;
             *) log_error "Unknown option: $1"; display_help; exit 1 ;;
         esac
@@ -50,7 +49,7 @@ parse_args() {
 
 # Display help message
 display_help() {
-    echo "Usage: $0 [--dev|--release] [--compress|--no-compress] [--enforce-tag] [--skip-i18n]"
+    echo "Usage: $0 [--dev|--release] [--compress|--no-compress] [--enforce-tag]"
     echo ""
     echo "Options (will overwrite environment setting):"
     echo "  --dev         Build development version"
@@ -58,13 +57,11 @@ display_help() {
     echo "  --compress    Create compressed archive"
     echo "  --no-compress Skip compression"
     echo "  --enforce-tag Force git tag requirement for both dev and release builds"
-    echo "  --skip-i18n   Skip i18n build step"
     echo ""
     echo "Environment variables:"
     echo "  OPENLIST_FRONTEND_BUILD_MODE=dev|release (default: dev)"
     echo "  OPENLIST_FRONTEND_BUILD_COMPRESS=true|false (default: false)"
     echo "  OPENLIST_FRONTEND_BUILD_ENFORCE_TAG=true|false (default: false)"
-    echo "  OPENLIST_FRONTEND_BUILD_SKIP_I18N=true|false (default: false)"
 }
 
 # Set default values from environment variables
@@ -72,7 +69,6 @@ set_defaults() {
     BUILD_TYPE=${BUILD_TYPE:-${OPENLIST_FRONTEND_BUILD_MODE:-dev}}
     COMPRESS_FLAG=${COMPRESS_FLAG:-${OPENLIST_FRONTEND_BUILD_COMPRESS:-false}}
     ENFORCE_TAG=${ENFORCE_TAG:-${OPENLIST_FRONTEND_BUILD_ENFORCE_TAG:-false}}
-    SKIP_I18N=${SKIP_I18N:-${OPENLIST_FRONTEND_BUILD_SKIP_I18N:-false}}
 }
 
 # Check git version and commit
@@ -140,56 +136,8 @@ build_project() {
     log_step "==== Installing dependencies ===="
     pnpm install
 
-    log_step "==== Building i18n ===="
-    if [[ "$SKIP_I18N" == "false" ]]; then
-        if ! pnpm i18n:release; then
-            log_warning "Crowdin download failed, falling back to the edge beta release"
-            fetch_i18n_from_release "edge" || true
-        fi
-    else
-        fetch_i18n_from_release "edge" || true
-    fi
-
-    # Always generate entry.ts and fill missing translation files for all languages
-    log_info "Running i18n build script to generate entry.ts..."
-    node ./scripts/i18n.mjs
-
     log_step "==== Building project ===="
     pnpm build
-}
-
-# Fetch i18n files from release if skip-i18n flag is set
-fetch_i18n_from_release() {
-    local release_tag=${1:-edge}
-
-    log_warning "Trying to fetch i18n files from GitHub release: $release_tag"
-    release_response=$(curl -fsSL "https://api.github.com/repos/OpenListTeam/OpenList-Frontend/releases/tags/$release_tag") || {
-        log_warning "Failed to fetch release info for $release_tag."
-        return 1
-    }
-    extract_i18n_tarball "$release_response"
-}
-
-# Extract i18n tarball
-extract_i18n_tarball() {
-    i18n_file_url=$(echo "$1" | grep -oP '"browser_download_url":\s*"\K[^"]*' | grep "i18n.tar.gz") || true
-    if [[ -z "$i18n_file_url" ]]; then
-        log_warning "i18n.tar.gz not found in release assets."
-        return 1
-    else
-        log_info "Downloading i18n.tar.gz from GitHub..."
-        if curl -fL -o "i18n.tar.gz" "$i18n_file_url"; then
-            if tar -xzf i18n.tar.gz -C src/lang; then
-                log_info "i18n files extracted to src/lang/"
-                return 0
-            else
-                log_warning "Failed to extract i18n.tar.gz."
-            fi
-        else
-            log_warning "Failed to download i18n.tar.gz."
-        fi
-    fi
-    return 1
 }
 
 # Create VERSION file in the dist directory
@@ -204,10 +152,8 @@ handle_compression() {
     if [[ "$COMPRESS_FLAG" == "true" ]]; then
         log_step "Creating compressed archive..."
         tar -czvf "${archive_name}.tar.gz" -C dist .
-        tar -czvf "i18n.tar.gz" --exclude=en -C src/lang .
         mv "${archive_name}.tar.gz" dist/
-        mv "i18n.tar.gz" dist/
-        log_success "Compressed archive created: dist/${archive_name}.tar.gz dist/i18n.tar.gz"
+        log_success "Compressed archive created: dist/${archive_name}.tar.gz"
     fi
 }
 
