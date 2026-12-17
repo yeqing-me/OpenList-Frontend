@@ -13,11 +13,8 @@ export const handleResp = <T>(
     notify_success && notify.success(resp.message)
     success?.(resp.data)
   } else {
-    notify_error && notify.error(resp.message)
     if (auth && resp.code === 401) {
-      if (location.pathname === "/@manage") {
-        bus.emit("to", "/")
-      } else {
+      if (location.pathname !== "/@login") {
         bus.emit(
           "to",
           `/@login?redirect=${encodeURIComponent(location.pathname + location.search + location.hash)}`,
@@ -25,6 +22,7 @@ export const handleResp = <T>(
       }
       return
     }
+    notify_error && notify.error(resp.message)
     fail?.(resp.message, resp.code)
   }
 }

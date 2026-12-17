@@ -98,6 +98,7 @@ const Login = () => {
     }
   }
   const AuthnSignEnabled = getSettingBool("webauthn_login_enabled")
+  const GuestLoginEnabled = getSetting("guest_login_enabled") !== "false"
   const AuthnSwitch = async () => {
     setuseauthn(!useauthn())
   }
@@ -313,19 +314,21 @@ const Login = () => {
             {t("login.login")}
           </Button>
         </HStack>
-        <Button
-          w="$full"
-          colorScheme="accent"
-          onClick={() => {
-            changeToken()
-            to(
-              decodeURIComponent(searchParams.redirect || base_path || "/"),
-              true,
-            )
-          }}
-        >
-          {t("login.use_guest")}
-        </Button>
+        <Show when={GuestLoginEnabled}>
+          <Button
+            w="$full"
+            colorScheme="accent"
+            onClick={() => {
+              changeToken()
+              to(
+                decodeURIComponent(searchParams.redirect || base_path || "/"),
+                true,
+              )
+            }}
+          >
+            {t("login.use_guest")}
+          </Button>
+        </Show>
         <Flex
           mt="$2"
           justifyContent="space-evenly"
