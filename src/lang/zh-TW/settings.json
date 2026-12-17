@@ -6,6 +6,8 @@
   "audio_cover": "音訊封面",
   "audio_types": "音訊類型",
   "auto_update_index": "自動更新索引",
+  "content_type_by_extension": "依副檔名設定 Content-Type",
+  "content_type_mapping": "Content-Type 對應",
   "copy_task_threads_num": "複製任務執行緒數",
   "customize_body": "自訂內容",
   "customize_head": "自訂頁首",
@@ -14,6 +16,12 @@
   "default_page_size": "預設每頁數量",
   "external_previews": "外部預覽",
   "favicon": "網站圖示",
+  "file_open_mode": "檔案開啟方式",
+  "file_open_modes": {
+    "download": "強制下載",
+    "follow_upstream": "跟隨上游",
+    "inline": "線上預覽"
+  },
   "filename_char_mapping": "檔名字元對應",
   "filter_readme_scripts": "過濾 README 檔案中的指令碼",
   "forward_direct_link_params": "轉發直連參數",
@@ -65,6 +73,7 @@
     "load_more": "載入更多",
     "pagination": "分頁"
   },
+  "pass_response_headers": "透傳回應標頭",
   "preview_archives_by_default": "預設情況下預覽壓縮檔",
   "preview_download_by_default": "預設情況下以下載方式預覽檔案",
   "privacy_regs": "隱私內容正則表達式",

@@ -13,6 +13,7 @@ import {
   BsBucket,
   BsHddNetwork,
   BsArrowLeftRight,
+  BsFileEarmarkArrowDown,
 } from "solid-icons/bs"
 import { SiMetabase } from "solid-icons/si"
 import { CgDatabase, CgShare } from "solid-icons/cg"
@@ -60,6 +61,21 @@ export const side_menu_items: SideMenuItem[] = [
         icon: BsCameraFill,
         to: "/@manage/settings/preview",
         component: () => <CommonSettings group={Group.PREVIEW} />,
+      },
+      {
+        title: "manage.sidemenu.file_response",
+        icon: BsFileEarmarkArrowDown,
+        to: "/@manage/settings/file_response",
+        component: () => (
+          <CommonSettings
+            group={Group.RESPONSE}
+            visibleKey={(key, all) =>
+              key !== "content_type_mapping" ||
+              all.find((item) => item.key === "content_type_by_extension")
+                ?.value === "true"
+            }
+          />
+        ),
       },
       {
         title: "manage.sidemenu.global",

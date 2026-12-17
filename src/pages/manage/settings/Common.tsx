@@ -20,6 +20,8 @@ export interface CommonSettingsProps {
   keys?: string[]
   /** 根据其它设置项的当前值决定某一项是否只读 */
   readOnlyKey?: (key: string, all: SettingItem[]) => boolean
+  /** 根据其它设置项的当前值决定某一项是否显示 */
+  visibleKey?: (key: string, all: SettingItem[]) => boolean
 }
 const CommonSettings = (props: CommonSettingsProps) => {
   const t = useT()
@@ -42,12 +44,18 @@ const CommonSettings = (props: CommonSettingsProps) => {
   )
   const [loading, setLoading] = createSignal(false)
   const visible = createMemo(() => {
-    if (!props.keys?.length) return settings
-    // 按调用方给定的顺序输出，保证设置项可以自由排序
-    const map = new Map(settings.map((item) => [item.key, item]))
-    return props.keys
-      .map((key) => map.get(key))
-      .filter((item): item is SettingItem => !!item)
+    let items: SettingItem[] = settings
+    if (props.keys?.length) {
+      // 按调用方给定的顺序输出，保证设置项可以自由排序
+      const map = new Map(settings.map((item) => [item.key, item]))
+      items = props.keys
+        .map((key) => map.get(key))
+        .filter((item): item is SettingItem => !!item)
+    }
+    if (props.visibleKey) {
+      return items.filter((item) => props.visibleKey!(item.key, settings))
+    }
+    return items
   })
   return (
     <VStack w="$full" alignItems="start" spacing="$2">

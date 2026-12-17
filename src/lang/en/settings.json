@@ -6,6 +6,8 @@
   "audio_cover": "Audio cover",
   "audio_types": "Audio types",
   "auto_update_index": "Auto update index",
+  "content_type_by_extension": "Set Content-Type by extension",
+  "content_type_mapping": "Content-Type mapping",
   "copy_task_threads_num": "Copy task threads num",
   "customize_body": "Customize body",
   "customize_head": "Customize head",
@@ -14,6 +16,12 @@
   "default_page_size": "Default page size",
   "external_previews": "External previews",
   "favicon": "Favicon",
+  "file_open_mode": "File open mode",
+  "file_open_modes": {
+    "download": "Force download",
+    "follow_upstream": "Follow upstream",
+    "inline": "Inline preview"
+  },
   "filename_char_mapping": "Filename char mapping",
   "filter_readme_scripts": "Filter readme scripts",
   "forward_direct_link_params": "Forward direct link params",
@@ -65,6 +73,7 @@
     "load_more": "Load more",
     "pagination": "Pagination"
   },
+  "pass_response_headers": "Pass through response headers",
   "preview_archives_by_default": "Preview archives by default",
   "preview_download_by_default": "Preview download by default",
   "privacy_regs": "Privacy regs",

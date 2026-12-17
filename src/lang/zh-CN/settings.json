@@ -6,6 +6,8 @@
   "audio_cover": "音频封面",
   "audio_types": "音频类型",
   "auto_update_index": "自动更新索引",
+  "content_type_by_extension": "通过扩展名设置 Content-Type",
+  "content_type_mapping": "Content-Type 映射",
   "copy_task_threads_num": "复制任务线程数",
   "customize_body": "自定义内容",
   "customize_head": "自定义头部",
@@ -14,6 +16,12 @@
   "default_page_size": "默认每页数量",
   "external_previews": "外部预览",
   "favicon": "网站图标",
+  "file_open_mode": "文件打开方式",
+  "file_open_modes": {
+    "download": "强制下载",
+    "follow_upstream": "跟随上游",
+    "inline": "在线预览"
+  },
   "filename_char_mapping": "文件名字符映射",
   "filter_readme_scripts": "过滤 README 文件中的脚本",
   "forward_direct_link_params": "转发直链参数",
@@ -65,6 +73,7 @@
     "load_more": "加载更多",
     "pagination": "分页"
   },
+  "pass_response_headers": "透传响应头",
   "preview_archives_by_default": "默认情况下预览压缩包",
   "preview_download_by_default": "默认情况下以 Download 方式预览文件",
   "privacy_regs": "隐私内容正则表达式",

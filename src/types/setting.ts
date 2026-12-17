@@ -13,6 +13,9 @@ export enum Group {
   S3,
   FTP,
   TRAFFIC,
+  _RESERVED_MEDIA,
+  _RESERVED_TRANSCODE,
+  RESPONSE,
 }
 export enum Flag {
   PUBLIC,
