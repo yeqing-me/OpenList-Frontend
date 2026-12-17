@@ -12,6 +12,7 @@ import { MaybeLoading, FolderChooseInput } from "~/components"
 import { useFetch, useRouter, useT } from "~/hooks"
 import { handleResp, notify, r } from "~/utils"
 import {
+  AllUserPermissions,
   PEmptyResp,
   PResp,
   User,
@@ -59,7 +60,7 @@ const AddOrEdit = () => {
     password: "",
     base_path: "",
     role: 0,
-    permission: 0,
+    permission: AllUserPermissions,
     disabled: false,
   })
   const [userLoading, loadUser] = useFetch((): PResp<User> =>

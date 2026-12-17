@@ -37,6 +37,11 @@ export const UserPermissionEntries = UserPermissions.map((name, bit) => ({
   bit,
 })).filter((entry) => entry.name !== "reserved")
 
+export const AllUserPermissions = UserPermissionEntries.reduce(
+  (permission, entry) => permission | (1 << entry.bit),
+  0,
+)
+
 export const UserMethods = {
   is_guest: (user: User) => user.role === UserRole.GUEST,
   is_admin: (user: User) => user.role === UserRole.ADMIN,
