@@ -91,6 +91,7 @@
   "show_disk_usage_in_plain_text": "Show disk usage in plain text",
   "sign_all": "Sign all",
   "site_title": "Site title",
+  "storage_details_timeout_seconds": "Storage details timeout (seconds)",
   "token": "Token",
   "upload_task_threads_num": "Upload task threads num",
   "version": "Version",

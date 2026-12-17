@@ -91,6 +91,7 @@
   "show_disk_usage_in_plain_text": "以普通文本展示磁盘空间用量",
   "sign_all": "签名所有",
   "site_title": "网站标题",
+  "storage_details_timeout_seconds": "驱动详情超时时间（秒）",
   "token": "令牌",
   "upload_task_threads_num": "上传任务线程数",
   "version": "后端版本",

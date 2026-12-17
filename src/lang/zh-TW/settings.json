@@ -91,6 +91,7 @@
   "show_disk_usage_in_plain_text": "以純文字顯示磁碟空間用量",
   "sign_all": "簽署所有",
   "site_title": "網站標題",
+  "storage_details_timeout_seconds": "驅動程式詳細資訊逾時時間（秒）",
   "token": "權杖",
   "upload_task_threads_num": "上傳任務執行緒數",
   "version": "後端版本",
