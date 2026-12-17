@@ -2,7 +2,6 @@ import { SideMenuItemProps } from "./SideMenu"
 import {
   BsGearFill,
   BsPaletteFill,
-  BsCameraFill,
   BsWindow,
   BsPersonCircle,
   BsJoystick,
@@ -16,7 +15,7 @@ import {
   BsFileEarmarkArrowDown,
 } from "solid-icons/bs"
 import { SiMetabase } from "solid-icons/si"
-import { CgDatabase, CgShare } from "solid-icons/cg"
+import { CgDatabase } from "solid-icons/cg"
 import { OcWorkflow2 } from "solid-icons/oc"
 import { IoCopy, IoMove, IoHome } from "solid-icons/io"
 import { Component, lazy } from "solid-js"
@@ -55,12 +54,6 @@ export const side_menu_items: SideMenuItem[] = [
         icon: BsPaletteFill,
         to: "/@manage/settings/style",
         component: () => <CommonSettings group={Group.STYLE} />,
-      },
-      {
-        title: "manage.sidemenu.preview",
-        icon: BsCameraFill,
-        to: "/@manage/settings/preview",
-        component: () => <CommonSettings group={Group.PREVIEW} />,
       },
       {
         title: "manage.sidemenu.file_response",
@@ -165,13 +158,6 @@ export const side_menu_items: SideMenuItem[] = [
     to: "/@manage/plugins",
     backend: ["ts-worker"],
     component: lazy(() => import("./plugins")),
-  },
-  {
-    title: "manage.sidemenu.shares",
-    icon: CgShare,
-    to: "/@manage/shares",
-    role: UserRole.GENERAL,
-    component: lazy(() => import("./shares/Shares")),
   },
   {
     title: "manage.sidemenu.metas",

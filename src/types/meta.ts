@@ -7,8 +7,6 @@ export interface Meta {
   write_users: number[]
   write_users_sub: boolean
   p_sub: boolean
-  write: boolean
-  w_sub: boolean
   hide: string
   h_sub: boolean
   readme: string

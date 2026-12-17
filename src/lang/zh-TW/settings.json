@@ -1,10 +1,6 @@
 {
   "allow_indexed": "允許索引",
   "allow_mounted": "允許掛載",
-  "announcement": "網站公告",
-  "audio_autoplay": "自動播放音訊",
-  "audio_cover": "音訊封面",
-  "audio_types": "音訊類型",
   "auto_update_index": "自動更新索引",
   "content_type_by_extension": "依副檔名設定 Content-Type",
   "content_type_mapping": "Content-Type 對應",
@@ -14,7 +10,6 @@
   "decompress_download_task_threads_num": "解壓下載任務執行緒數",
   "decompress_upload_task_threads_num": "解壓上傳任務執行緒數",
   "default_page_size": "預設每頁數量",
-  "external_previews": "外部預覽",
   "favicon": "網站圖示",
   "file_open_mode": "檔案開啟方式",
   "file_open_modes": {
@@ -42,13 +37,11 @@
     "max_980px": "最大 980px"
   },
   "home_icon": "主頁圖示",
-  "iframe_previews": "iframe 預覽",
   "ignore_direct_link_params": "忽略直連參數",
   "ignore_paths": "忽略路徑",
   "ignore_paths-tips": "每行一條路徑",
   "ignore_system_files": "忽略系統檔案",
   "ignore_system_files-tips": "如啟用，上傳過程中將忽略常見系統檔案（.DS_Store、desktop.ini、Thumbs.db 以及以 ._ 開頭的檔案）",
-  "image_types": "圖片類型",
   "index_progress": "索引進度",
   "link_expiration": "直連有效期",
   "logo": "標誌",
@@ -65,7 +58,6 @@
   "multipart_enabled": "啟用分段上傳",
   "non_efs_zip_encoding": "ZIP 檔案備用編碼",
   "ocr_api": "OCR 介面",
-  "package_download": "打包下載",
   "pagination_type": "分頁類型",
   "pagination_types": {
     "all": "全部",
@@ -74,8 +66,6 @@
     "pagination": "分頁"
   },
   "pass_response_headers": "透傳回應標頭",
-  "preview_archives_by_default": "預設情況下預覽壓縮檔",
-  "preview_download_by_default": "預設情況下以下載方式預覽檔案",
   "privacy_regs": "隱私內容正則表達式",
   "proxy_ignore_headers": "代理忽略头部",
   "proxy_types": "代理類型",
@@ -98,21 +88,11 @@
     "responsive": "響應式"
   },
   "sftp_disable_password_login": "停用 SFTP 密碼登入",
-  "share_archive_preview": "允許預覽分享的壓縮檔",
-  "share_force_proxy": "強制代理分享檔案連結",
-  "share_icon": "分享圖示",
-  "share_preview": "允許預覽分享檔案",
-  "share_preview_archives_by_default": "分享預設情況下預覽壓縮檔",
-  "share_preview_download_by_default": "分享預設情況下以下載方式預覽檔案",
-  "share_summary_content": "分享連結複製內容",
   "show_disk_usage_in_plain_text": "以純文字顯示磁碟空間用量",
   "sign_all": "簽署所有",
   "site_title": "網站標題",
-  "text_types": "文字類型",
   "token": "權杖",
   "upload_task_threads_num": "上傳任務執行緒數",
   "version": "後端版本",
-  "video_autoplay": "自動播放影片",
-  "video_types": "影片類型",
   "webauthn_login_enabled": "啟用 WebAuthn 登入"
 }

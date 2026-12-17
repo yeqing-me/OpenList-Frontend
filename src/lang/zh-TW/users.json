@@ -12,9 +12,7 @@
     "ftp_read": "FTP 讀取",
     "ftp_manage": "FTP 管理",
     "read_archives": "讀取壓縮文件",
-    "decompress": "解壓",
-    "share": "分享",
-    "customize_share_id": "自定義分享 ID"
+    "decompress": "解壓"
   },
   "username": "用户名",
   "password": "密碼",

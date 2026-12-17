@@ -40,7 +40,7 @@ async function getSaveDir(rpc_url: string, rpc_secret: string) {
 export const useDownload = () => {
   const { rawLinks } = useSelectedLink()
   const t = useT()
-  const { pathname, isShare } = useRouter()
+  const { pathname } = useRouter()
   return {
     batchDownloadSelected: () => {
       const urls = rawLinks(true)
@@ -63,7 +63,6 @@ export const useDownload = () => {
                 pathJoin(pathname(), pre),
                 obj,
                 "direct",
-                isShare(),
                 true,
               ),
               name: obj.name,
@@ -108,13 +107,13 @@ export const useDownload = () => {
         // }
         save_dir = await getSaveDir(aria2_rpc_url, aria2_rpc_secret)
         let isStartAria2Mission = false
-        notify.info(`${t("home.package_download.fetching_struct")}`)
+        notify.info(`${t("home.toolbar.aria2_fetching_struct")}`)
         for (const obj of selectedObjs) {
           const res = await fetchFolderStructure("", obj)
 
           if (typeof res !== "object" || res.length === undefined) {
             notify.error(
-              `${t("home.package_download.fetching_struct_failed")}: ${res}`,
+              `${t("home.toolbar.aria2_fetching_struct_failed")}: ${res}`,
             )
             return res
           } else {
@@ -127,14 +126,14 @@ export const useDownload = () => {
               ) {
                 notify.error(
                   `${t(
-                    "home.package_download.fetching_struct_failed",
+                    "home.toolbar.aria2_fetching_struct_failed",
                   )}: ${JSON.stringify(res[key])}`,
                 )
                 continue
               }
               if (!isStartAria2Mission) {
                 isStartAria2Mission = true
-                notify.info(`${t("home.package_download.downloading")}`)
+                notify.info(`${t("home.toolbar.aria2_downloading")}`)
               }
               const resp = await axios.post(aria2_rpc_url, {
                 id: Math.random().toString(),

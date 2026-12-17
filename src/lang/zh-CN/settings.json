@@ -1,10 +1,6 @@
 {
   "allow_indexed": "允许索引",
   "allow_mounted": "允许挂载",
-  "announcement": "站点公告",
-  "audio_autoplay": "自动播放音频",
-  "audio_cover": "音频封面",
-  "audio_types": "音频类型",
   "auto_update_index": "自动更新索引",
   "content_type_by_extension": "通过扩展名设置 Content-Type",
   "content_type_mapping": "Content-Type 映射",
@@ -14,7 +10,6 @@
   "decompress_download_task_threads_num": "解压下载任务线程数",
   "decompress_upload_task_threads_num": "解压上传任务线程数",
   "default_page_size": "默认每页数量",
-  "external_previews": "外部预览",
   "favicon": "网站图标",
   "file_open_mode": "文件打开方式",
   "file_open_modes": {
@@ -42,13 +37,11 @@
     "max_980px": "最大 980px"
   },
   "home_icon": "主页图标",
-  "iframe_previews": "iframe 预览",
   "ignore_direct_link_params": "忽略直链参数",
   "ignore_paths": "忽略路径",
   "ignore_paths-tips": "每行一条路径",
   "ignore_system_files": "忽略系统文件",
   "ignore_system_files-tips": "如启用，上传过程中将忽略常见系统文件（.DS_Store 、desktop.ini 、Thumbs.db 以及以 ._ 开头的文件）",
-  "image_types": "图片类型",
   "index_progress": "索引进度",
   "link_expiration": "直链有效期",
   "logo": "图标",
@@ -65,7 +58,6 @@
   "multipart_enabled": "启用分片上传",
   "non_efs_zip_encoding": "ZIP 文件备选编码",
   "ocr_api": "OCR 接口",
-  "package_download": "打包下载",
   "pagination_type": "分页类型",
   "pagination_types": {
     "all": "全部",
@@ -74,8 +66,6 @@
     "pagination": "分页"
   },
   "pass_response_headers": "透传响应头",
-  "preview_archives_by_default": "默认情况下预览压缩包",
-  "preview_download_by_default": "默认情况下以 Download 方式预览文件",
   "privacy_regs": "隐私内容正则表达式",
   "proxy_ignore_headers": "代理忽略头部",
   "proxy_types": "代理类型",
@@ -98,21 +88,11 @@
     "responsive": "响应式"
   },
   "sftp_disable_password_login": "禁用 SFTP 密码登录",
-  "share_archive_preview": "允许预览分享的压缩文件",
-  "share_force_proxy": "强制代理分享文件链接",
-  "share_icon": "分享图标",
-  "share_preview": "允许预览分享文件",
-  "share_preview_archives_by_default": "分享默认情况下预览压缩包",
-  "share_preview_download_by_default": "分享默认情况下以 Download 方式预览文件",
-  "share_summary_content": "分享链接复制内容",
   "show_disk_usage_in_plain_text": "以普通文本展示磁盘空间用量",
   "sign_all": "签名所有",
   "site_title": "网站标题",
-  "text_types": "文本类型",
   "token": "令牌",
   "upload_task_threads_num": "上传任务线程数",
   "version": "后端版本",
-  "video_autoplay": "自动播放视频",
-  "video_types": "视频类型",
   "webauthn_login_enabled": "启用 WebAuthn 登录"
 }

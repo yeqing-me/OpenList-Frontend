@@ -19,7 +19,6 @@ export const Decompress = () => {
   const [loading, ok] = useFetch(fsArchiveDecompress)
   const { pathname } = useRouter()
   const { refresh } = usePath()
-  const [innerPath, setInnerPath] = createSignal("")
   const [archivePass, setArchivePass] = createSignal("")
   const [cacheFull, setCacheFull] = createSignal(true)
   const [putIntoNewDir, setPutIntoNewDir] = createSignal(false)
@@ -33,40 +32,18 @@ export const Decompress = () => {
         setSrcPath(path)
         setSrcName(selectedObjs().map((o) => o.name))
         setCacheFull(true)
-        setInnerPath("/")
         setArchivePass("")
       })
       onOpen()
     }
   }
-  const extractHandler = (args: string) => {
-    const { inner, pass } = JSON.parse(args)
-    const path = pathname()
-    const idx = path.lastIndexOf("/")
-    batch(() => {
-      setSrcPath(path.slice(0, idx))
-      setSrcName([path.slice(idx + 1)])
-      setCacheFull(false)
-      setInnerPath(inner)
-      setArchivePass(pass)
-    })
-    onOpen()
-  }
   bus.on("tool", handler)
-  bus.on("extract", extractHandler)
   onCleanup(() => {
     bus.off("tool", handler)
-    bus.off("extract", extractHandler)
   })
-  const header = () => {
-    if (innerPath() === "/") {
-      return t("home.toolbar.choose_dst_folder")
-    }
-    return t("home.toolbar.archive.extract_header", { path: innerPath() })
-  }
   return (
     <ModalFolderChoose
-      header={header()}
+      header={t("home.toolbar.choose_dst_folder")}
       opened={isOpen()}
       onClose={onClose}
       loading={loading()}
@@ -89,7 +66,7 @@ export const Decompress = () => {
           dst,
           srcName(),
           archivePass(),
-          innerPath(),
+          "/",
           cacheFull(),
           putIntoNewDir(),
           overwrite(),

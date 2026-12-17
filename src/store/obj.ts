@@ -20,7 +20,6 @@ export enum State {
 const initialObjStore = {
   obj: {} as Obj,
   raw_url: "",
-  related: [] as Obj[],
 
   objs: [] as StoreObj[],
   total: 0,
@@ -35,7 +34,6 @@ const initialObjStore = {
 const [objStore, setObjStore] = createStore<
   typeof initialObjStore & {
     write?: boolean
-    write_content_bypass?: boolean
   }
 >(initialObjStore)
 
@@ -65,10 +63,7 @@ export const ObjStore = {
   },
   setReadme: (readme: string) => setObjStore("readme", readme),
   setHeader: (header: string) => setObjStore("header", header),
-  setRelated: (related: Obj[]) => setObjStore("related", related),
   setWrite: (write: boolean) => setObjStore("write", write),
-  setWriteContentBypass: (write_content_bypass: boolean) =>
-    setObjStore("write_content_bypass", write_content_bypass),
   // setGetResp: (resp: FsGetResp) => {
   //   setObjStore("obj", resp.data);
   //   setObjs(resp.data.related);
@@ -184,7 +179,9 @@ export const isIndeterminate = () => {
 
 const selectedNum = createMemo(() => selectedObjs().length)
 
-export type LayoutType = "list" | "grid" | "image"
+export type LayoutType = "list" | "grid"
+const normalizeLayout = (layout?: string): LayoutType =>
+  layout === "grid" ? "grid" : "list"
 const [pathname, setPathname] = createSignal<string>(location.pathname)
 const layoutRecord: Record<string, LayoutType> = (() => {
   try {
@@ -196,11 +193,11 @@ const layoutRecord: Record<string, LayoutType> = (() => {
 
 bus.on("pathname", (p) => setPathname(p))
 const [_layout, _setLayout] = createSignal<LayoutType>(
-  layoutRecord[pathname()] || local["global_default_layout"],
+  normalizeLayout(layoutRecord[pathname()] || local["global_default_layout"]),
 )
 export const layout = () => {
   const layout = layoutRecord[pathname()]
-  _setLayout(layout || local["global_default_layout"])
+  _setLayout(normalizeLayout(layout || local["global_default_layout"]))
   return _layout()
 }
 export const setLayout = (layout: LayoutType) => {

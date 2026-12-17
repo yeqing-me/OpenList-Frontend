@@ -22,13 +22,7 @@ export const initialLocalSettings = [
     key: "global_default_layout",
     default: "list",
     type: "select",
-    options: ["list", "grid", "image"],
-  },
-  {
-    key: "show_folder_in_image_view",
-    default: "top",
-    type: "select",
-    options: ["top", "bottom", "none"],
+    options: ["list", "grid"],
   },
   {
     key: "show_sidebar",
@@ -65,29 +59,6 @@ export const initialLocalSettings = [
     type: "select",
     options: ["direct", "dblclick", "disable_while_checked"],
     hidden: false,
-  },
-  {
-    key: "editor_font_size",
-    default: "14",
-    type: "number",
-  },
-  {
-    key: "editor_word_wrap",
-    default: "false",
-    type: "select",
-    options: ["false", "true"],
-  },
-  {
-    key: "editor_minimap",
-    default: "true",
-    type: "select",
-    options: ["false", "true"],
-  },
-  {
-    key: "show_gallery_thumbnails",
-    default: "visible",
-    type: "select",
-    options: ["none", "visible"],
   },
 ]
 export type LocalSetting = (typeof initialLocalSettings)[number]

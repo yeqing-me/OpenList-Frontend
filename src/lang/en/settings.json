@@ -1,10 +1,6 @@
 {
   "allow_indexed": "Allow indexed",
   "allow_mounted": "Allow mounted",
-  "announcement": "Announcement",
-  "audio_autoplay": "Audio autoplay",
-  "audio_cover": "Audio cover",
-  "audio_types": "Audio types",
   "auto_update_index": "Auto update index",
   "content_type_by_extension": "Set Content-Type by extension",
   "content_type_mapping": "Content-Type mapping",
@@ -14,7 +10,6 @@
   "decompress_download_task_threads_num": "Decompress download task threads num",
   "decompress_upload_task_threads_num": "Decompress upload task threads num",
   "default_page_size": "Default page size",
-  "external_previews": "External previews",
   "favicon": "Favicon",
   "file_open_mode": "File open mode",
   "file_open_modes": {
@@ -42,13 +37,11 @@
     "max_980px": "Max 980px"
   },
   "home_icon": "Home icon",
-  "iframe_previews": "Iframe previews",
   "ignore_direct_link_params": "Ignore direct link params",
   "ignore_paths": "Ignore paths",
   "ignore_paths-tips": "one path per line",
   "ignore_system_files": "Ignore system files",
   "ignore_system_files-tips": "When enabled, ignores common system files during upload (.DS_Store, desktop.ini, Thumbs.db, and files starting with ._)",
-  "image_types": "Image types",
   "index_progress": "Index progress",
   "link_expiration": "Link expiration",
   "logo": "Logo",
@@ -65,7 +58,6 @@
   "multipart_enabled": "Enable multipart upload",
   "non_efs_zip_encoding": "Alternative encoding for ZIP Files",
   "ocr_api": "Ocr api",
-  "package_download": "Package download",
   "pagination_type": "Pagination type",
   "pagination_types": {
     "all": "All",
@@ -74,8 +66,6 @@
     "pagination": "Pagination"
   },
   "pass_response_headers": "Pass through response headers",
-  "preview_archives_by_default": "Preview archives by default",
-  "preview_download_by_default": "Preview download by default",
   "privacy_regs": "Privacy regs",
   "proxy_ignore_headers": "Proxy ignore headers",
   "proxy_types": "Proxy types",
@@ -98,21 +88,11 @@
     "responsive": "Responsive"
   },
   "sftp_disable_password_login": "Sftp disable password login",
-  "share_archive_preview": "Share archive preview",
-  "share_force_proxy": "Share force proxy",
-  "share_icon": "Share icon",
-  "share_preview": "Share preview",
-  "share_preview_archives_by_default": "Share preview archives by default",
-  "share_preview_download_by_default": "Share preview download by default",
-  "share_summary_content": "Share summary content",
   "show_disk_usage_in_plain_text": "Show disk usage in plain text",
   "sign_all": "Sign all",
   "site_title": "Site title",
-  "text_types": "Text types",
   "token": "Token",
   "upload_task_threads_num": "Upload task threads num",
   "version": "Version",
-  "video_autoplay": "Video autoplay",
-  "video_types": "Video types",
   "webauthn_login_enabled": "WebAuthn login enabled"
 }

@@ -1,50 +1,59 @@
-import { HStack, VStack } from "@hope-ui/solid"
-import { createMemo, ErrorBoundary, Show, Suspense } from "solid-js"
-import { Dynamic } from "solid-js/web"
-import { Error, FullLoading, SelectWrapper } from "~/components"
-import { objStore } from "~/store"
-import { useRouter } from "~/hooks"
-import { Download } from "../previews/download"
-import { OpenWith } from "./open-with"
-import { getPreviews } from "../previews"
+import {
+  Button,
+  HStack,
+  Heading,
+  Icon,
+  Image,
+  Text,
+  VStack,
+} from "@hope-ui/solid"
+import { useCopyLink, useT } from "~/hooks"
+import { getMainColor, objStore } from "~/store"
+import { formatDate, getFileSize } from "~/utils"
+import { getIconByObj } from "~/utils/icon"
 
 const File = () => {
-  const { searchParams, setSearchParams } = useRouter()
-  const previews = getPreviews({ ...objStore.obj, provider: objStore.provider })
-  const cur = createMemo(() => {
-    if (!previews.length) return undefined
-    const selected = searchParams["preview"]
-    if (selected) {
-      const found = previews.find((item) => item.key === selected)
-      if (found) return found
-    }
-    return previews[0]
-  })
-
+  const t = useT()
+  const { copyCurrentRawLink } = useCopyLink()
   return (
-    <Show when={previews.length > 1} fallback={<Download openWith />}>
-      <VStack w="$full" spacing="$2">
-        <HStack w="$full" spacing="$2">
-          <SelectWrapper
-            alwaysShowBorder
-            value={cur()?.key || ""}
-            onChange={(key) => {
-              setSearchParams({ preview: key }, { replace: true })
-            }}
-            options={previews.map((item) => ({
-              value: item.key,
-              label: item.name,
-            }))}
+    <VStack class="fileinfo" py="$6" spacing="$6" w="$full">
+      <Image
+        boxSize="$20"
+        fallback={
+          <Icon
+            color={getMainColor()}
+            boxSize="$20"
+            as={getIconByObj(objStore.obj)}
           />
-          <OpenWith />
-        </HStack>
-        <ErrorBoundary fallback={(err) => <Error msg={String(err)} />}>
-          <Suspense fallback={<FullLoading />}>
-            <Dynamic component={cur()?.component} />
-          </Suspense>
-        </ErrorBoundary>
+        }
+        src={objStore.obj.thumb}
+      />
+      <VStack spacing="$2">
+        <Heading
+          size="lg"
+          css={{
+            wordBreak: "break-all",
+          }}
+        >
+          {objStore.obj.name}
+        </Heading>
+        <Text color="$neutral10" size="sm">
+          {[
+            getFileSize(objStore.obj.size),
+            formatDate(objStore.obj.modified),
+            t(`drivers.drivers.${objStore.provider}`),
+          ].join("  ·  ")}
+        </Text>
       </VStack>
-    </Show>
+      <HStack spacing="$2">
+        <Button onClick={() => copyCurrentRawLink(true)}>
+          {t("home.toolbar.copy_link")}
+        </Button>
+        <Button as="a" href={objStore.raw_url} target="_blank">
+          {t("home.toolbar.download")}
+        </Button>
+      </HStack>
+    </VStack>
   )
 }
 

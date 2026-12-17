@@ -4,7 +4,7 @@ export enum Group {
   SINGLE,
   SITE,
   STYLE,
-  PREVIEW,
+  _RESERVED_PREVIEW,
   GLOBAL,
   _RESERVED_OFFLINE,
   INDEX,

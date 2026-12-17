@@ -7,7 +7,6 @@ import {
   PResp,
   FsSearchResp,
   RenameObj,
-  ArchiveMeta,
   PPageResp,
 } from "~/types"
 import { r } from "."
@@ -140,54 +139,6 @@ export const fsNewFile = (
       Overwrite: overwrite.toString(),
     },
   })
-}
-
-export const fsArchiveMeta = (
-  path: string = "/",
-  password = "",
-  archive_pass = "",
-  refresh = false,
-  cancelToken?: CancelToken,
-): PResp<ArchiveMeta> => {
-  return r.post(
-    "/fs/archive/meta",
-    {
-      path,
-      password,
-      archive_pass,
-      refresh,
-    },
-    {
-      cancelToken: cancelToken,
-    },
-  )
-}
-
-export const fsArchiveList = (
-  path: string = "/",
-  password = "",
-  archive_pass = "",
-  inner_path = "/",
-  page = 1,
-  per_page = 0,
-  refresh = false,
-  cancelToken?: CancelToken,
-): PPageResp<Obj> => {
-  return r.post(
-    "/fs/archive/list",
-    {
-      path,
-      password,
-      archive_pass,
-      inner_path,
-      page,
-      per_page,
-      refresh,
-    },
-    {
-      cancelToken: cancelToken,
-    },
-  )
 }
 
 export const fsArchiveDecompress = (

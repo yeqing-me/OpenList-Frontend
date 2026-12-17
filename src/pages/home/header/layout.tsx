@@ -6,7 +6,7 @@ import {
   MenuTrigger,
 } from "@hope-ui/solid"
 import { changeColor } from "seemly"
-import { BsGridFill, BsCardImage } from "solid-icons/bs"
+import { BsGridFill } from "solid-icons/bs"
 import { FaSolidListUl } from "solid-icons/fa"
 import { Switch, Match, For } from "solid-js"
 import { Dynamic } from "solid-js/web"
@@ -16,7 +16,6 @@ import { getMainColor, LayoutType, layout, setLayout } from "~/store"
 const layouts = {
   list: FaSolidListUl,
   grid: BsGridFill,
-  image: BsCardImage,
 } as const
 
 export const Layout = () => {
@@ -40,9 +39,6 @@ export const Layout = () => {
             </Match>
             <Match when={layout() === "grid"}>
               <BsGridFill />
-            </Match>
-            <Match when={layout() === "image"}>
-              <BsCardImage />
             </Match>
           </Switch>
         }

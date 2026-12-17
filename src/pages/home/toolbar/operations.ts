@@ -1,6 +1,6 @@
 import { IconTypes } from "solid-icons"
 import { TiDeleteOutline } from "solid-icons/ti"
-import { CgRename, CgShare } from "solid-icons/cg"
+import { CgRename } from "solid-icons/cg"
 import { TbArchive, TbFileArrowRight } from "solid-icons/tb"
 import { TbCopy, TbLink } from "solid-icons/tb"
 import { AiTwotoneDelete } from "solid-icons/ai"
@@ -8,7 +8,6 @@ import { CgFileAdd, CgFolderAdd, CgFolderRemove } from "solid-icons/cg"
 import { AiOutlineCloudDownload } from "solid-icons/ai"
 import { ImMoveUp } from "solid-icons/im"
 import { BiRegularRename } from "solid-icons/bi"
-import { FiExternalLink } from "solid-icons/fi"
 
 export interface Operations {
   [key: string]: {
@@ -18,7 +17,6 @@ export interface Operations {
   }
 }
 export const operations: Operations = {
-  open_with: { icon: FiExternalLink, color: "$info9" },
   rename: { icon: CgRename, color: "$accent9" },
   copy: { icon: TbCopy, color: "$success9" },
   move: { icon: TbFileArrowRight, color: "$warning9" },
@@ -32,7 +30,6 @@ export const operations: Operations = {
   new_file: { icon: CgFileAdd, p: true },
   cancel_select: { icon: TiDeleteOutline },
   download: { icon: AiOutlineCloudDownload, color: "$primary9" },
-  share: { icon: CgShare, color: "$primary9" },
 }
 // interface Operation {
 //   label: string;

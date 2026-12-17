@@ -4,20 +4,12 @@ import { CenterIcon } from "./Icon"
 
 export const CopyLink = () => {
   const t = useT()
-  const { copySelectedPreviewPage, copySelectedRawLink } = useCopyLink()
+  const { copySelectedRawLink } = useCopyLink()
   const colorScheme = "neutral"
   return (
     <Menu placement="top" offset={10}>
       <MenuTrigger as={CenterIcon} name="copy_link" />
       <MenuContent>
-        <MenuItem
-          colorScheme={colorScheme}
-          onSelect={() => {
-            copySelectedPreviewPage()
-          }}
-        >
-          {t("home.toolbar.preview_page")}
-        </MenuItem>
         <MenuItem
           colorScheme={colorScheme}
           onSelect={() => {

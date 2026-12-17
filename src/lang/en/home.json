@@ -12,60 +12,10 @@
       "selected_files": "{{files}} files selected"
     }
   },
-  "preview": {
-    "download": "Download",
-    "failed_load_img": "Failed to load image",
-    "open_with": "Open with ...",
-    "play_with": "Play with ...",
-    "install": "Install",
-    "installing": "Installing",
-    "tr-install": "TrollStore",
-    "tr-installing": "TrollStore Installing",
-    "open_in_new_window": "Open in new window",
-    "auto_next": "Auto next",
-    "fullscreen": "Fullscreen",
-    "fullscreen_failed": "Failed to toggle fullscreen mode",
-    "exit_fullscreen": "Exit fullscreen",
-    "fullview": "Full view",
-    "exit_fullview": "Exit Full view",
-    "auto_fit": "Auto fit",
-    "reset_zoom": "Reset zoom",
-    "mediabunny": {
-      "decode_disabled": "Disabled",
-      "decode_audio_only": "Audio only",
-      "decode_all": "Full decode",
-      "mediabunny_player": "MediaBunny Player",
-      "mode_reload_confirm": "Switching player mode requires a page reload. Reload now?"
-    },
-    "names": {
-      "download": "Direct Download",
-      "html": "HTML Render",
-      "aliyun_video": "Aliyun Video Player",
-      "markdown": "Markdown Render",
-      "flash": "Flash Player",
-      "markdown_with_word_wrap": "Markdown Render (with word wrap)",
-      "url_open": "URL Open",
-      "text_editor": "Text Editor",
-      "image": "Image Viewer",
-      "video": "Video Player",
-      "audio": "Audio Player",
-      "ipa": "IPA Installer",
-      "plist": "Plist Installer",
-      "pdf": "PDF Previewer",
-      "ppt": "PPT Previewer",
-      "xls": "XLS Previewer",
-      "doc": "DOC Previewer",
-      "asciinema": "Asciinema Player",
-      "video360": "Video360 Player",
-      "archive": "Archive Previewer"
-    }
-  },
   "layouts": {
     "list": "List View",
-    "grid": "Grid View",
-    "image": "Image View"
+    "grid": "Grid View"
   },
-  "no_images": "No images in the current folder",
   "load_more": "Load more",
   "no_more": "No more",
   "input_password": "Please input password",
@@ -76,7 +26,6 @@
     "switch_lang": "Switch Language",
     "toggle_markdown_toc": "Toggle Outline",
     "toggle_checkbox": "Toggle Checkbox",
-    "open_with": "Open with ...",
     "rename": "Rename",
     "input_new_name": "Input new name",
     "move": "Move",
@@ -94,9 +43,7 @@
       "incorrect_password": "Incorrect password",
       "extract_header": "Extract {{path}} to..."
     },
-    "share": "Share",
     "copy_link": "Copy link",
-    "preview_page": "Preview page",
     "down_link": "Download link",
     "encode_down_link": "Encode download link",
     "mkdir": "New Folder",
@@ -106,13 +53,12 @@
     "cancel_select": "Cancel Select",
     "download": "Download",
     "batch_download": "Batch Download",
-    "package_download": "Package Download",
-    "package_download_disabled": "Package download is disabled",
     "send_aria2": "Send to Aria2",
     "aria2_not_set": "Please set aria2 rpc url",
     "send_aria2_success": "Send to aria2 successfully",
-    "pre_package_download-tips": "Using streamsaver in the browser instead of the server for package download requires the corresponding storage to support cors, and the unsupported storage will fail.",
-    "package_download-tips": "Downloading, please wait don't close the page",
+    "aria2_fetching_struct": "Fetching folder structure",
+    "aria2_fetching_struct_failed": "Failed to fetch folder structure",
+    "aria2_downloading": "Downloading files, don't close or refresh the page",
     "playlist_download": "Playlist Download",
     "upload": "Upload",
     "local_settings": "Local Settings",
@@ -153,17 +99,10 @@
   "local_settings": {
     "aria2_rpc_url": "Aria2 RPC URL",
     "aria2_rpc_secret": "Aria2 RPC secret",
-    "show_folder_in_image_view": "Show folder in image view",
-    "show_folder_in_image_view_options": {
-      "top": "Top",
-      "bottom": "Bottom",
-      "none": "None"
-    },
     "global_default_layout": "Global default layout",
     "global_default_layout_options": {
       "list": "List View",
-      "grid": "Grid View",
-      "image": "Image View"
+      "grid": "Grid View"
     },
     "position_of_header_navbar": "Position of header & nav bar",
     "position_of_header_navbar_options": {
@@ -193,32 +132,7 @@
       "direct": "Direct",
       "dblclick": "Double click",
       "disable_while_checked": "Disable while checked"
-    },
-    "editor_font_size": "Editor font size",
-    "editor_word_wrap": "Editor word wrap",
-    "editor_word_wrap_options": {
-      "false": "Off",
-      "true": "On"
-    },
-    "editor_minimap": "Editor minimap",
-    "editor_minimap_options": {
-      "false": "Off",
-      "true": "On"
-    },
-    "show_gallery_thumbnails": "Show gallery thumbnails",
-    "show_gallery_thumbnails_options": {
-      "none": "None",
-      "visible": "Visible"
     }
-  },
-  "package_download": {
-    "current_status": "Current Status",
-    "initializing": "Initializing",
-    "fetching_struct": "Fetching folder structure",
-    "fetching_struct_failed": "Failed to fetch folder structure",
-    "downloading": "Downloading files, don't close or refresh the page",
-    "failed": "Failed to package download",
-    "success": "Download completed"
   },
   "footer": {
     "powered_by": "Powered by OpenList",

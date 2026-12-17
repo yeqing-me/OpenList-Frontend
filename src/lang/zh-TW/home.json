@@ -12,54 +12,10 @@
       "selected_files": "已選中 {{files}} 個文件"
     }
   },
-  "preview": {
-    "download": "下載",
-    "failed_load_img": "圖像加載失敗",
-    "open_with": "用...打開",
-    "play_with": "用...播放",
-    "install": "安裝",
-    "installing": "正在安裝",
-    "tr-install": "TrollStore",
-    "tr-installing": "TrollStore 正在安裝",
-    "open_in_new_window": "在新窗口中打開",
-    "auto_next": "自動下一頁",
-    "fullscreen": "全螢幕",
-    "fullscreen_failed": "無法切換全螢幕模式",
-    "exit_fullscreen": "退出全螢幕",
-    "fullview": "全視圖",
-    "exit_fullview": "退出全視圖",
-    "auto_fit": "自動符合",
-    "reset_zoom": "重設縮放",
-    "names": {
-      "download": "直接下載",
-      "html": "HTML 渲染器",
-      "aliyun_video": "阿里雲視頻播放器",
-      "markdown": "Markdown 渲染器",
-      "flash": "Flash 播放器",
-      "markdown_with_word_wrap": "Markdown 渲染器（帶換行）",
-      "url_open": "打開網址",
-      "text_editor": "文本編輯器",
-      "image": "圖像查看器",
-      "video": "視頻播放器",
-      "audio": "音頻播放器",
-      "ipa": "IPA 安裝器",
-      "plist": "Plist 安裝器",
-      "pdf": "PDF 預覽器",
-      "ppt": "PPT 預覽器",
-      "xls": "XLS 預覽器",
-      "doc": "DOC 預覽器",
-      "asciinema": "Asciinema 播放器",
-      "video360": "全景視頻播放器",
-      "archive": "壓縮包預覽器",
-      "torrent": "傳輸種子預覽器"
-    }
-  },
   "layouts": {
     "list": "列表視圖",
-    "grid": "網格視圖",
-    "image": "圖片視圖"
+    "grid": "網格視圖"
   },
-  "no_images": "當前文件夾中沒有圖片",
   "load_more": "加載更多",
   "no_more": "沒有更多內容",
   "input_password": "請輸入密碼",
@@ -70,7 +26,6 @@
     "switch_lang": "切換語言",
     "toggle_markdown_toc": "是否顯示大綱",
     "toggle_checkbox": "開關複選框",
-    "open_with": "使用……開啟",
     "rename": "重命名",
     "input_new_name": "輸入新名稱",
     "move": "移動",
@@ -89,9 +44,7 @@
       "incorrect_password": "密碼錯誤",
       "extract_header": "解壓 {{path}} 到..."
     },
-    "share": "分享",
     "copy_link": "複製鏈接",
-    "preview_page": "預覽頁面",
     "down_link": "下載鏈接",
     "encode_down_link": "編碼下載鏈接",
     "mkdir": "新建文件夾",
@@ -102,13 +55,12 @@
     "generate_transfer_seed": "產生傳輸種子",
     "download": "下載",
     "batch_download": "批量下載",
-    "package_download": "打包下載",
-    "package_download_disabled": "打包下載已禁用",
     "send_aria2": "發送到 Aria2",
     "aria2_not_set": "請設置 Aria2 RPC URL",
     "send_aria2_success": "成功發送到 Aria2",
-    "pre_package_download-tips": "在瀏覽器中使用 StreamSaver 替代服務器進行包下載時，需要相應存儲服務支持 CORS，不支持的存儲將會導致下載失敗。",
-    "package_download-tips": "正在下載，請稍候不要關閉頁面",
+    "aria2_fetching_struct": "正在獲取文件夾結構",
+    "aria2_fetching_struct_failed": "獲取文件夾結構失敗",
+    "aria2_downloading": "正在下載文件，不要關閉或刷新頁面",
     "playlist_download": "播放列表下載",
     "upload": "上傳",
     "local_settings": "本地設置",
@@ -151,17 +103,10 @@
   "local_settings": {
     "aria2_rpc_url": "Aria2 RPC 鏈接",
     "aria2_rpc_secret": "Aria2 RPC 密鑰",
-    "show_folder_in_image_view": "顯示文件夾為圖片視圖",
-    "show_folder_in_image_view_options": {
-      "top": "上方",
-      "bottom": "下方",
-      "none": "隱藏"
-    },
     "global_default_layout": "全局默認佈局",
     "global_default_layout_options": {
       "list": "列表視圖",
-      "grid": "網格視圖",
-      "image": "圖片視圖"
+      "grid": "網格視圖"
     },
     "position_of_header_navbar": "標題欄和導航欄的位置",
     "position_of_header_navbar_options": {
@@ -191,32 +136,7 @@
       "direct": "直接打開",
       "dblclick": "雙擊",
       "disable_while_checked": "選中時禁用"
-    },
-    "editor_font_size": "編輯器字型大小",
-    "editor_word_wrap": "編輯器自動換行",
-    "editor_word_wrap_options": {
-      "false": "關閉",
-      "true": "開啟"
-    },
-    "editor_minimap": "編輯器縮圖",
-    "editor_minimap_options": {
-      "false": "關閉",
-      "true": "開啟"
-    },
-    "show_gallery_thumbnails": "顯示圖庫縮略圖",
-    "show_gallery_thumbnails_options": {
-      "none": "隱藏",
-      "visible": "顯示"
     }
-  },
-  "package_download": {
-    "current_status": "當前狀態",
-    "initializing": "正在初始化",
-    "fetching_struct": "正在獲取文件夾結構",
-    "fetching_struct_failed": "獲取文件夾結構失敗",
-    "downloading": "正在下載文件，不要關閉或刷新頁面",
-    "failed": "打包下載失敗",
-    "success": "下載完成"
   },
   "footer": {
     "powered_by": "由 OpenList 驅動",

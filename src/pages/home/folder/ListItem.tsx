@@ -19,9 +19,8 @@ import {
   OrderBy,
   selectIndex,
 } from "~/store"
-import { MountDetails, ObjType, StoreObj } from "~/types"
+import { MountDetails, StoreObj } from "~/types"
 import {
-  bus,
   formatDate,
   getFileSize,
   hoverColor,
@@ -132,15 +131,6 @@ export const ListItem = (props: { obj: StoreObj; index: number }) => {
             color={getMainColor()}
             as={getIconByObj(props.obj)}
             mr="$1"
-            cursor={props.obj.type !== ObjType.IMAGE ? "inherit" : "pointer"}
-            on:click={(e: MouseEvent) => {
-              if (props.obj.type !== ObjType.IMAGE) return
-              if (e.ctrlKey || e.metaKey || e.shiftKey) return
-              if (!restoreSelectionCache()) return
-              bus.emit("gallery", props.obj.name)
-              e.preventDefault()
-              e.stopPropagation()
-            }}
           />
           <Text
             class="name"

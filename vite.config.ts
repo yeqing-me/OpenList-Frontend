@@ -57,10 +57,6 @@ export default defineConfig({
     viteStaticCopy({
       targets: [
         {
-          src: "node_modules/monaco-editor/min/*",
-          dest: "static/monaco-editor",
-        },
-        {
           src: "node_modules/katex/dist/katex.min.css",
           dest: "static/katex",
         },
@@ -71,18 +67,6 @@ export default defineConfig({
         {
           src: "node_modules/mermaid/dist/mermaid.min.js",
           dest: "static/mermaid",
-        },
-        {
-          src: "node_modules/libheif-js/libheif-wasm/libheif.{js,wasm}",
-          dest: "static/libheif",
-        },
-        {
-          src: "node_modules/@jellyfin/libass-wasm/dist/js/subtitles-octopus-worker.{js,wasm}",
-          dest: "static/libass-wasm",
-        },
-        {
-          src: "src/components/artplayer-plugin-ass/fonts/*",
-          dest: "static/fonts",
         },
       ],
     }),

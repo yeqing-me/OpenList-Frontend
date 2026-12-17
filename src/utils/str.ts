@@ -1,5 +1,3 @@
-import Handlebars from "handlebars"
-
 export const firstUpperCase = (str: string) => {
   if (!str || str.length === 0) {
     return ""
@@ -51,79 +49,6 @@ export function formatDate(dateStr: string) {
   )
 }
 
-export type ConvertURLArgs = {
-  raw_url: string
-  name: string
-  d_url: string
-  ts?: boolean
-}
-
-export const convertURL = (scheme: string, args: ConvertURLArgs) => {
-  let ans = scheme
-  ans = ans.replace("$name", args.name)
-  if (args.ts) {
-    const d = new URL(args.d_url)
-    const ts = Date.now()
-    d.searchParams.set("openlist_ts", ts.toString())
-    args.d_url = d.toString()
-  }
-  ans = ans.replace(/\$[eb_]*url/, (old) => {
-    const op = old.match(/[eb]/g)
-    let u = args.raw_url
-    if (op) {
-      for (const o of op.reverse()) {
-        if (o === "e") {
-          u = encodeURIComponent(u)
-        } else if (o === "b") {
-          u = window.btoa(u)
-        }
-      }
-    }
-    return u
-  })
-  ans = ans.replace(/\$[eb_]*durl/, (old) => {
-    const op = old.match(/[eb]/g)
-    let u = args.d_url
-    if (op) {
-      for (const o of op.reverse()) {
-        if (o === "e") {
-          u = encodeURIComponent(u)
-        } else if (o === "b") {
-          u = window.btoa(u)
-        }
-      }
-    }
-    return u
-  })
-  return ans
-}
-
-/**
- * 安全解析 JSON：来源可能是用户/旧版本写入的 localStorage，非法内容不应抛异常。
- * 解析失败或结果不是普通对象时返回兜底值（默认空对象）。
- */
-export function safeJsonParse<T = Record<string, any>>(
-  raw: string | null | undefined,
-  fallback: T = {} as T,
-): T {
-  if (!raw) return fallback
-  try {
-    const parsed = JSON.parse(raw)
-    if (parsed === null || typeof parsed !== "object") return fallback
-    return parsed as T
-  } catch {
-    return fallback
-  }
-}
-
-export const strToRegExp = (str: string) => {
-  str = str.trim()
-  let pattern = str.replace(/^\/(.*)\/([a-z]*)$/, "$1")
-  let args = str.replace(/^\/(.*)\/([a-z]*)$/, "$2")
-  const reg = new RegExp(pattern, args)
-  return reg
-}
-
 const ENC = {
   "+": "-",
   "/": "_",
@@ -154,46 +79,6 @@ export const decodeText = (data: BufferSource, encoding?: string) => {
 //   const data = textEncoder.encode(text)
 //   return data
 // }
-
-Handlebars.registerHelper("dateLocaleString", (date: Date) => {
-  return new Date(date).toLocaleString()
-})
-
-Handlebars.registerHelper("add", (a: any, b: any) => {
-  return a + b
-})
-
-Handlebars.registerHelper("eq", (a: any, b: any) => {
-  return a === b
-})
-
-Handlebars.registerHelper("less", (a: any, b: any) => {
-  return a < b
-})
-
-Handlebars.registerHelper("and", (a: boolean, b: boolean) => {
-  return a && b
-})
-
-Handlebars.registerHelper("or", (a: boolean, b: boolean) => {
-  return a || b
-})
-
-Handlebars.registerHelper("not", (v: boolean) => {
-  return !v
-})
-
-Handlebars.registerHelper("filename", (path: string) => {
-  return path.indexOf("/") === -1 ? path : path.slice(path.lastIndexOf("/") + 1)
-})
-
-export const matchTemplate = (
-  templateStr: string,
-  data: { [key: string]: any },
-) => {
-  const template = Handlebars.compile(templateStr)
-  return template(data)
-}
 
 export const validateFilename = (
   name: string,

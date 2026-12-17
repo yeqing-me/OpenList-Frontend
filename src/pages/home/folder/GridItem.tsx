@@ -5,8 +5,8 @@ import { batch, Show } from "solid-js"
 import { CenterLoading, LinkWithPush, ImageWithError } from "~/components"
 import { usePath, useRouter, useUtil } from "~/hooks"
 import { checkboxOpen, getMainColor, local, selectIndex } from "~/store"
-import { ObjType, StoreObj } from "~/types"
-import { bus, hoverColor } from "~/utils"
+import { StoreObj } from "~/types"
+import { hoverColor } from "~/utils"
 import { getIconByObj } from "~/utils/icon"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 
@@ -86,15 +86,6 @@ export const GridItem = (props: { obj: StoreObj; index: number }) => {
           class="item-thumbnail"
           h={`${parseInt(local["grid_item_size"])}px`}
           w="$full"
-          cursor={props.obj.type !== ObjType.IMAGE ? "inherit" : "pointer"}
-          on:click={(e: MouseEvent) => {
-            if (props.obj.type !== ObjType.IMAGE) return
-            if (e.ctrlKey || e.metaKey || e.shiftKey) return
-            if (!restoreSelectionCache()) return
-            bus.emit("gallery", props.obj.name)
-            e.preventDefault()
-            e.stopPropagation()
-          }}
           pos="relative"
         >
           <Show when={checkboxOpen()}>

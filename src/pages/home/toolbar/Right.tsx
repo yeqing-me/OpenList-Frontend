@@ -8,7 +8,7 @@ import { bus } from "~/utils"
 import { operations } from "./operations"
 import { AiOutlineCloudUpload, AiOutlineSetting } from "solid-icons/ai"
 import { RiSystemRefreshLine } from "solid-icons/ri"
-import { usePath, useRouter } from "~/hooks"
+import { usePath } from "~/hooks"
 import { Motion } from "solid-motionone"
 import { isTocVisible, setTocDisabled } from "~/components"
 import { BiSolidBookContent } from "solid-icons/bi"
@@ -22,7 +22,6 @@ export const Right = () => {
   const margin = createMemo(() => (isOpen() ? "$4" : "$5"))
   const isFolder = createMemo(() => objStore.state === State.Folder)
   const { refresh } = usePath()
-  const { isShare } = useRouter()
   return (
     <Box
       class="left-toolbar-box"
@@ -60,12 +59,7 @@ export const Right = () => {
         >
           <VStack spacing="$1" class="left-toolbar-in">
             <Show
-              when={
-                isFolder() &&
-                !isShare() &&
-                (userCan("write_content") || objStore.write_content_bypass) &&
-                objStore.write
-              }
+              when={isFolder() && userCan("write_content") && objStore.write}
             >
               <RightIcon
                 as={RiSystemRefreshLine}
@@ -90,11 +84,7 @@ export const Right = () => {
                 }}
               />
             </Show>
-            <Show
-              when={
-                isFolder() && !isShare() && userCan("move") && objStore.write
-              }
-            >
+            <Show when={isFolder() && userCan("move") && objStore.write}>
               <RightIcon
                 as={operations.recursive_move.icon}
                 tips="recursive_move"
@@ -103,11 +93,7 @@ export const Right = () => {
                 }}
               />
             </Show>
-            <Show
-              when={
-                isFolder() && !isShare() && userCan("delete") && objStore.write
-              }
-            >
+            <Show when={isFolder() && userCan("delete") && objStore.write}>
               <RightIcon
                 as={operations.remove_empty_directory.icon}
                 tips="remove_empty_directory"
@@ -116,11 +102,7 @@ export const Right = () => {
                 }}
               />
             </Show>
-            <Show
-              when={
-                isFolder() && !isShare() && userCan("rename") && objStore.write
-              }
-            >
+            <Show when={isFolder() && userCan("rename") && objStore.write}>
               <RightIcon
                 as={operations.batch_rename.icon}
                 tips="batch_rename"
@@ -131,12 +113,7 @@ export const Right = () => {
               />
             </Show>
             <Show
-              when={
-                isFolder() &&
-                !isShare() &&
-                (userCan("write_content") || objStore.write_content_bypass) &&
-                objStore.write
-              }
+              when={isFolder() && userCan("write_content") && objStore.write}
             >
               <RightIcon
                 as={AiOutlineCloudUpload}
